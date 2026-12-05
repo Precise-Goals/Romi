@@ -956,7 +956,7 @@ function OnboardingFlow() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Aarav Kulkarni"
-                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </div>
               </label>
@@ -1050,7 +1050,7 @@ function OnboardingFlow() {
                       value={addressLine1}
                       onChange={(e) => setAddressLine1(e.target.value)}
                       placeholder="Flat 402, Sahyadri Residency"
-                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                     />
                   </div>
                 </label>
@@ -1064,7 +1064,7 @@ function OnboardingFlow() {
                     value={addressArea}
                     onChange={(e) => setAddressArea(e.target.value)}
                     placeholder="Kothrud"
-                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </label>
 
@@ -1077,7 +1077,7 @@ function OnboardingFlow() {
                       type="text"
                       value={addressCity}
                       onChange={(e) => setAddressCity(e.target.value)}
-                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                     />
                   </label>
 
@@ -1092,7 +1092,7 @@ function OnboardingFlow() {
                       value={addressPin}
                       onChange={(e) => setAddressPin(e.target.value)}
                       placeholder="411038"
-                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums focus:border-[var(--saffron)] focus:outline-none"
+                      className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                     />
                   </label>
                 </div>
@@ -1105,7 +1105,7 @@ function OnboardingFlow() {
                     type="text"
                     value={addressState}
                     onChange={(e) => setAddressState(e.target.value)}
-                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </label>
               </div>
@@ -1137,7 +1137,7 @@ function OnboardingFlow() {
                         setOnboardingStatus("in_progress");
                       }
                     }}
-                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] pl-10 pr-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </div>
               </label>
@@ -1254,7 +1254,7 @@ function OnboardingFlow() {
                   value={designationDetail}
                   onChange={(e) => setDesignationDetail(e.target.value)}
                   placeholder="Software Engineer / B.Tech Student"
-                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                 />
               </label>
             </PhaseStage>
@@ -1275,7 +1275,7 @@ function OnboardingFlow() {
                   value={workplace}
                   onChange={(e) => setWorkplace(e.target.value)}
                   placeholder="Hinjawadi Phase 2 / COEP Tech"
-                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                 />
               </label>
 
@@ -1332,7 +1332,7 @@ function OnboardingFlow() {
                     value={trustedName}
                     onChange={(e) => setTrustedName(e.target.value)}
                     placeholder="Contact name (e.g. Meera Kulkarni)"
-                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                   <input
                     type="tel"
@@ -1340,14 +1340,14 @@ function OnboardingFlow() {
                     value={trustedPhone}
                     onChange={(e) => setTrustedPhone(e.target.value)}
                     placeholder="+91 9822098765"
-                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] tabular-nums focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] tabular-nums focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                   <input
                     type="text"
                     value={trustedRelationship}
                     onChange={(e) => setTrustedRelationship(e.target.value)}
                     placeholder="Relationship (e.g. Mother, Friend)"
-                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] text-[var(--ink-primary)] focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </div>
               )}

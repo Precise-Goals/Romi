@@ -1,0 +1,57 @@
+{
+  "harness_version": "1.0.0",
+  "profile": "web-app",
+  "derived_from": {
+    "raw_md_sha": "f31ee20889e38d361f1c36a96e367895ea8b8682e7f1edf317d85dba742f441a",
+    "harness_md_sha": "35aff27750658b667783445c7756c23ff3e630e17dbdcee0c915329bf02b999e"
+  },
+  "mode": "EXECUTE",
+  "sprint": 0,
+  "task_id": "T-0000",
+  "current_stage": "scaffold",
+  "stages": {
+    "spec": "done",
+    "design": "done",
+    "plan": "done",
+    "tests": "in_progress",
+    "build": "in_progress"
+  },
+  "lanes": [
+    {
+      "name": "docs",
+      "branch": "feat/m0-docs-spec",
+      "owner": "scribe",
+      "status": "in_progress"
+    },
+    {
+      "name": "scripts",
+      "branch": "feat/m0-harness-scripts",
+      "owner": "test-author",
+      "status": "in_progress"
+    },
+    {
+      "name": "scaffold",
+      "branch": "feat/m0-harness-scaffold",
+      "owner": "orchestrator",
+      "status": "in_progress"
+    }
+  ],
+  "attempts": {
+    "scaffold": 1,
+    "tests": 0,
+    "build": 0,
+    "qa": 0
+  },
+  "last_commit": "c3b4649",
+  "last_gate": {
+    "name": "G0",
+    "status": "pending",
+    "at": "2026-12-05T04:55:00Z",
+    "log": "harness/logs/session.log.md"
+  },
+  "breaker": {
+    "tripped": false,
+    "reason": null
+  },
+  "updated_at": "2026-12-05T04:55:00Z"
+}

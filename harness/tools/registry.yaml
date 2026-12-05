@@ -1,0 +1,157 @@
+tools:
+  - name: file_read
+    kind: builtin
+    purpose: Read repository source, docs, specs, and logs
+    allowed_roles:
+      - orchestrator
+      - po-spec
+      - designer
+      - tech-lead
+      - test-author
+      - builder
+      - reviewer
+      - security
+      - qa
+      - scribe
+      - librarian
+    approval: auto
+
+  - name: file_write
+    kind: builtin
+    purpose: Write within role allow-list and active lane locks
+    allowed_roles:
+      - orchestrator
+      - po-spec
+      - designer
+      - tech-lead
+      - test-author
+      - builder
+      - reviewer
+      - security
+      - qa
+      - scribe
+      - librarian
+    approval: auto
+    guard: scripts/guard_paths.py
+
+  - name: bash
+    kind: bash
+    purpose: Run canonical lint, typecheck, test, build, and harness commands
+    allowed_roles:
+      - orchestrator
+      - test-author
+      - builder
+      - reviewer
+      - security
+      - qa
+    approval: auto
+    sandbox: harness/tools/sandbox.md
+
+  - name: git
+    kind: bash
+    purpose: Branch, diff, status, and atomic commit operations (never force-push)
+    allowed_roles:
+      - orchestrator
+      - builder
+      - scribe
+    approval: auto
+    forbid:
+      - "push --force"
+      - "reset --hard origin"
+
+  - name: package_install
+    kind: bash
+    purpose: Install npm/bun packages or skills and record versions in assumptions.md
+    allowed_roles:
+      - builder
+      - orchestrator
+    approval: confirm
+
+  - name: web_fetch
+    kind: api
+    purpose: Read official docs or fetch Overpass OSM via scripts/fetch-osm.ts
+    allowed_roles:
+      - po-spec
+      - designer
+      - tech-lead
+      - builder
+      - librarian
+    approval: auto
+
+  - name: mcp_context7
+    kind: mcp
+    purpose: Query version-pinned Next.js 16, Firebase, MapLibre, and GenAI docs
+    allowed_roles:
+      - po-spec
+      - designer
+      - tech-lead
+      - test-author
+      - builder
+      - scribe
+      - librarian
+    approval: auto
+
+  - name: mcp_github
+    kind: mcp
+    purpose: Inspect PRs, issues, and CI check statuses on Precise-Goals/Romi
+    allowed_roles:
+      - orchestrator
+      - reviewer
+      - security
+    approval: auto
+
+  - name: mcp_semgrep
+    kind: mcp
+    purpose: Run SAST and secret scanning on changed files
+    allowed_roles:
+      - reviewer
+      - security
+    approval: auto
+
+  - name: mcp_playwright
+    kind: mcp
+    purpose: Run mobile viewport E2E flows (375x812, 390x844) and ARIA snapshots
+    allowed_roles:
+      - designer
+      - test-author
+      - qa
+    approval: auto
+
+  - name: mcp_chrome_devtools
+    kind: mcp
+    purpose: Measure LCP/CLS/INP, console errors, and singular Plus Jakarta Sans network audit
+    allowed_roles:
+      - designer
+      - qa
+    approval: auto
+
+  - name: mcp_shadcn
+    kind: mcp
+    purpose: Inspect accessible UI primitives tailored to DESIGN.md Liquid Glass
+    allowed_roles:
+      - designer
+      - builder
+    approval: auto
+
+  - name: mcp_next_devtools
+    kind: mcp
+    purpose: Inspect Next.js 16 Turbopack, Cache Components, and runtime diagnostics
+    allowed_roles:
+      - tech-lead
+      - builder
+      - qa
+    approval: auto
+
+  - name: mcp_vercel
+    kind: mcp
+    purpose: Optional preview diagnostics (Cloud Run asia-southeast1 remains primary deploy)
+    allowed_roles:
+      - orchestrator
+      - qa
+    approval: confirm
+
+  - name: deploy
+    kind: bash
+    purpose: Production Cloud Run or Firebase Rules deployment (handled by CI/human approval only)
+    allowed_roles: []
+    approval: forbidden

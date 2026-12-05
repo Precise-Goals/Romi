@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Romi Harness Execution State",
+  "type": "object",
+  "required": [
+    "harness_version",
+    "mode",
+    "sprint",
+    "current_stage",
+    "attempts",
+    "breaker",
+    "updated_at"
+  ],
+  "properties": {
+    "harness_version": { "type": "string", "minLength": 1 },
+    "profile": { "type": "string" },
+    "derived_from": {
+      "type": "object",
+      "properties": {
+        "raw_md_sha": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "harness_md_sha": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["DISCOVERY", "CURATION", "SCAFFOLD", "EXECUTE", "RETRO"]
+    },
+    "sprint": { "type": "integer", "minimum": 0 },
+    "task_id": { "type": "string" },
+    "current_stage": { "type": "string", "minLength": 1 },
+    "stages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["pending", "in_progress", "done", "blocked", "failed"]
+      }
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "branch", "owner", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "branch": { "type": "string" },
+          "owner": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "done", "blocked", "failed"]
+          }
+        }
+      }
+    },
+    "attempts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "last_commit": { "type": "string" },
+    "last_gate": {
+      "type": "object",
+      "required": ["name", "status", "at"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "pass", "fail"] },
+        "at": { "type": "string" },
+        "log": { "type": "string" }
+      }
+    },
+    "breaker": {
+      "type": "object",
+      "required": ["tripped", "reason"],
+      "properties": {
+        "tripped": { "type": "boolean" },
+        "reason": { "type": ["string", "null"] }
+      }
+    },
+    "updated_at": { "type": "string", "minLength": 1 }
+  }
+}

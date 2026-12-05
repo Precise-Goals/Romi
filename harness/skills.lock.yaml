@@ -1,0 +1,73 @@
+# Pinned skill lock for Romi (verified catalog via `npx skills add jakubkrehel/skills --list`)
+skills:
+  - name: better-interface
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+    verified_via: "npx skills add jakubkrehel/skills --list"
+  - name: better-ui
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-motion
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-typography
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-colors
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-accessibility
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-layout
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: better-writing
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: interface-review
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: variant
+    source: jakubkrehel/skills
+    tier: recommended
+    presets: [romi-firebase]
+  - name: break
+    source: jakubkrehel/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: frontend-design
+    source: anthropics/skills
+    tier: core
+    presets: [romi-firebase]
+  - name: web-design-guidelines
+    source: vercel-labs/agent-skills
+    tier: core
+    presets: [romi-firebase]
+  - name: vercel-react-best-practices
+    source: vercel-labs/agent-skills
+    tier: core
+    presets: [romi-firebase]
+  - name: vercel-composition-patterns
+    source: vercel-labs/agent-skills
+    tier: recommended
+    presets: [romi-firebase]
+  - name: design-contract
+    source: local
+    path: .claude/skills/design-contract/SKILL.md
+    tier: mandatory-override
+    presets: [romi-firebase]
+  - name: backend-conventions
+    source: local
+    path: .claude/skills/backend-conventions/SKILL.md
+    tier: mandatory-override
+    presets: [romi-firebase]

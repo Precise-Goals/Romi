@@ -1,0 +1,7 @@
+---
+description: Romi Harness Engineering pointer — always read AGENTS.md and role instructions first
+globs: ["**/*"]
+alwaysApply: true
+---
+Read `AGENTS.md` first for the repository map, canonical `bun` commands, 11-role roster, and top 10 rules.
+Follow `harness/roles/<your-role>.md`, `harness/standards/`, `DESIGN.md`, and `docs/harness.md`.

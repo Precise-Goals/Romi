@@ -1,0 +1,33 @@
+project_type: web-app
+languages:
+  - typescript
+frameworks:
+  - nextjs-16
+  - react-19
+  - tailwind-4
+  - firebase
+package_manager: bun
+has_ui: true
+has_db: true
+handles_sensitive_data: true
+has_network_integrations: true
+deploy_target: cloud
+team_mode: solo
+parallelism: 6
+sprint_length: by-task
+ci: github-actions
+mcp_preset: romi-firebase
+confidence: 1.0
+disabled_roles: []
+enabled_roles:
+  - orchestrator
+  - po-spec
+  - designer
+  - tech-lead
+  - test-author
+  - builder
+  - reviewer
+  - security
+  - qa
+  - scribe
+  - librarian

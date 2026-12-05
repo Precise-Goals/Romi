@@ -1,0 +1,244 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { PhoneCall, ShieldAlert, X } from "lucide-react";
+import { ErrorBanner, GlassButton, GlassSurface } from "@/components/glass";
+import { getFirebaseAuth } from "@/lib/firebase/client";
+
+interface ActiveSosResult {
+  sosId?: string;
+  liveToken?: string;
+  liveUrl?: string;
+}
+
+export function SosButton({ trustedPhones = [] }: { trustedPhones?: string[] }) {
+  const holdTimerRef = useRef<number | null>(null);
+  const countdownRef = useRef<number | null>(null);
+  const [holding, setHolding] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const [sending, setSending] = useState(false);
+  const [activeSos, setActiveSos] = useState<ActiveSosResult | null>(null);
+  const [error, setError] = useState<{ code: string; message: string } | null>(
+    null,
+  );
+
+  const clearTimers = useCallback(() => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    if (countdownRef.current !== null) {
+      window.clearInterval(countdownRef.current);
+      countdownRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => clearTimers(), [clearTimers]);
+
+  const dispatchSos = useCallback(async () => {
+    setSending(true);
+    setError(null);
+    try {
+      const coords = await new Promise<{ lat: number; lng: number }>((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ lat: 18.5204, lng: 73.8567 });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) =>
+            resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          () => resolve({ lat: 18.5204, lng: 73.8567 }),
+          { enableHighAccuracy: true, timeout: 4000 },
+        );
+      });
+
+      const auth = getFirebaseAuth();
+      const token = auth.currentUser ? await auth.currentUser.getIdToken() : null;
+      if (!token) {
+        throw new Error("Sign in required to persist live SOS token.");
+      }
+
+      const res = await fetch("/api/sos", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+          "X-Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify({ lat: coords.lat, lng: coords.lng }),
+      });
+
+      const data = (await res.json()) as {
+        sos?: { id?: string; liveToken?: string };
+        liveToken?: string;
+        error?: { code: string; message: string };
+      };
+
+      if (!res.ok) {
+        throw new Error(data.error?.message ?? `SOS HTTP ${res.status}`);
+      }
+
+      const liveToken = data.liveToken ?? data.sos?.liveToken;
+      setActiveSos({
+        sosId: data.sos?.id,
+        liveToken,
+        liveUrl: liveToken ? `/live/${liveToken}` : undefined,
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Could not send SOS event.";
+      console.error("[Romi:SOS]", JSON.stringify({ code: "SOS_ERROR", message }));
+      setError({ code: "SOS_ERROR", message });
+    } finally {
+      setSending(false);
+    }
+  }, []);
+
+  const beginCountdown = useCallback(() => {
+    setHolding(false);
+    if (typeof navigator.vibrate === "function") {
+      navigator.vibrate([120, 60, 120]);
+    }
+    setCountdown(5);
+    let remaining = 5;
+    countdownRef.current = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearTimers();
+        setCountdown(null);
+        void dispatchSos();
+      } else {
+        setCountdown(remaining);
+      }
+    }, 1000);
+  }, [clearTimers, dispatchSos]);
+
+  const startHold = () => {
+    if (countdown !== null || sending) return;
+    setHolding(true);
+    holdTimerRef.current = window.setTimeout(beginCountdown, 2000);
+  };
+
+  const cancelHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHolding(false);
+  };
+
+  const cancelCountdown = () => {
+    clearTimers();
+    setCountdown(null);
+  };
+
+  const smsHref =
+    trustedPhones.length > 0 && activeSos?.liveUrl
+      ? `sms:${trustedPhones.join(",")}?body=${encodeURIComponent(
+          `Romi SOS alert. Track my live location: ${window.location.origin}${activeSos.liveUrl}`,
+        )}`
+      : null;
+
+  return (
+    <GlassSurface variant="elevated" className="space-y-4 border-[var(--danger)]/35 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
+            Emergency SOS
+          </h2>
+          <p className="text-[13px] text-[var(--ink-muted)]">
+            Hold for 2 seconds to start 5-second alert countdown
+          </p>
+        </div>
+        <a
+          href="tel:112"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--danger)] px-4 text-[13px] font-bold text-white"
+        >
+          <PhoneCall className="h-4 w-4" />
+          Call 112
+        </a>
+      </div>
+
+      {countdown !== null ? (
+        <div className="flex items-center justify-between rounded-[var(--radius-card)] bg-[var(--danger)]/15 p-4">
+          <span className="text-[16px] font-bold text-[var(--danger)] tabular-nums">
+            Sending SOS in {countdown}s...
+          </span>
+          <GlassButton variant="ghost" onClick={cancelCountdown}>
+            <X className="h-4 w-4" />
+            Cancel
+          </GlassButton>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onPointerDown={startHold}
+          onPointerUp={cancelHold}
+          onPointerLeave={cancelHold}
+          onPointerCancel={cancelHold}
+          disabled={sending}
+          className={`flex min-h-[72px] w-full items-center justify-center gap-2 rounded-[var(--radius-card)] font-bold text-white transition active:scale-[0.98] ${
+            holding ? "bg-[#b71c1c]" : "bg-[var(--danger)]"
+          }`}
+        >
+          <ShieldAlert className="h-6 w-6" />
+          {sending
+            ? "Activating live SOS..."
+            : holding
+              ? "Keep holding..."
+              : "Hold 2s for SOS"}
+        </button>
+      )}
+
+      {error && <ErrorBanner code={error.code} message={error.message} />}
+
+      {activeSos && (
+        <div className="space-y-2 rounded-[var(--radius-control)] border border-[var(--danger)]/30 bg-[var(--glass-surface)] p-3.5 text-[13px]">
+          <p className="font-semibold text-[var(--ink-primary)]">
+            SOS active — share live link or dial emergency services:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {activeSos.liveUrl && (
+              <Link
+                href={activeSos.liveUrl}
+                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] bg-[var(--saffron)] px-3.5 font-semibold text-[#11101C]"
+              >
+                Open Live Tracker
+              </Link>
+            )}
+            {smsHref && (
+              <a
+                href={smsHref}
+                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-[var(--glass-border)] px-3.5 font-semibold text-[var(--ink-primary)]"
+              >
+                SMS Trusted Contacts
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-3 gap-2 pt-1 text-center text-[12px] font-semibold">
+        <a
+          href="tel:100"
+          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+        >
+          Police 100
+        </a>
+        <a
+          href="tel:108"
+          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+        >
+          Ambulance 108
+        </a>
+        <a
+          href="tel:1091"
+          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+        >
+          Women 1091
+        </a>
+      </div>
+    </GlassSurface>
+  );
+}

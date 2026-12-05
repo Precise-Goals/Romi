@@ -1,0 +1,56 @@
+name: PR Preview Gates
+
+on:
+  pull_request:
+    branches: [preview, master]
+
+jobs:
+  verify:
+    name: G0 + Lint + Typecheck + Test + Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run G0 harness integrity
+        run: |
+          python scripts/check_harness.py
+          pytest tests/harness
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bunx tsc --noEmit
+
+      - name: Run Vitest unit and integration suite
+        run: bunx vitest run
+
+      - name: Build Next.js standalone bundle
+        run: bun run build
+        env:
+          NEXT_PUBLIC_FIREBASE_API_KEY: "ci-placeholder-public-key"
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "romi-e2521.firebaseapp.com"
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: "romi-e2521"
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "romi-e2521.firebasestorage.app"
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "000000000000"
+          NEXT_PUBLIC_FIREBASE_APP_ID: "1:000000000000:web:000000000000"
+          NEXT_PUBLIC_MAP_STYLE_URL: "https://tiles.openfreemap.org/styles/liberty"
+          PAN_ENCRYPTION_KEY: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+          SESSION_COOKIE_SECRET: "ci-session-cookie-secret-placeholder-32bytes"

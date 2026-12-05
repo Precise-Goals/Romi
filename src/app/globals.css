@@ -1,26 +1,177 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --bg-canvas: #f5f4f8;
+  --ink-primary: #11101c;
+  --ink-muted: #52506a;
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --glass-elevated: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow:
+    0 12px 36px -8px rgba(17, 16, 28, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --noise-opacity: 0.032;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand & Pune Transit Accents */
+  --saffron: #ff7a00;
+  --indigo: #1b1464;
+  --metro-purple: #7b2cbf;
+  --metro-aqua: #00a8cc;
+  --danger: #e53935;
+  --ok: #16a34a;
+
+  /* Concentric Radii Rule (outer = inner + padding) */
+  --radius-sheet: 28px;
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --radius-pill: 9999px;
+
+  /* Crisp deceleration curve */
+  --ease-decel: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-canvas: #0a0914;
+    --ink-primary: #f4f4fa;
+    --ink-muted: #a4a2ba;
+    --glass-surface: rgba(22, 20, 38, 0.58);
+    --glass-elevated: rgba(30, 27, 50, 0.76);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow:
+      0 16px 40px -10px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-jakarta), sans-serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-saffron: var(--saffron);
+  --color-indigo: var(--indigo);
+  --color-metro-purple: var(--metro-purple);
+  --color-metro-aqua: var(--metro-aqua);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  --radius-sheet: var(--radius-sheet);
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+  --radius-pill: var(--radius-pill);
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-glass {
+  background: var(--glass-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass-elevated {
+  background: var(--glass-elevated);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.film-noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  mix-blend-mode: overlay;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='romi-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23romi-noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.min-h-dvh-safe {
+  min-height: 100dvh;
+}
+
+.h-dvh-safe {
+  height: 100dvh;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@keyframes romi-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes romi-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 0.84;
+  }
+}
+
+.animate-romi-fade-up {
+  animation: romi-fade-up 420ms var(--ease-decel) both;
+}
+
+.animate-romi-skeleton {
+  animation: romi-pulse-soft 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-romi-fade-up,
+  .animate-romi-skeleton,
+  [data-motion="marquee"],
+  [data-motion="orb-pulse"] {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-property:
+      opacity, color, background-color, border-color !important;
+    transition-duration: 0.01ms !important;
+  }
 }

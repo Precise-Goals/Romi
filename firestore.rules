@@ -1,0 +1,116 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny across all collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // User profile & subcollections
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      // Client may create non-privileged onboarding fields only;
+      // server-only fields (romiId, verifiedTravellerBadge, panMasked) are reserved for Admin SDK.
+      allow create: if isOwner(userId)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == userId)
+        && !request.resource.data.keys().hasAny([
+          'romiId',
+          'verifiedTravellerBadge',
+          'panMasked'
+        ]);
+
+      // Owner may update non-privileged fields while immutable/server fields remain untouched.
+      allow update: if isOwner(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'uid',
+          'romiId',
+          'createdAt',
+          'verifiedTravellerBadge',
+          'panMasked'
+        ]);
+
+      allow delete: if false;
+
+      // Encrypted KYC (e.g., PAN AES-256-GCM ciphertext) — strictly Admin SDK only
+      match /private/{docId} {
+        allow read, write: if false;
+      }
+
+      // Trusted emergency contacts — owner read/write
+      match /trusted_contacts/{contactId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Atomic ROMI ID uniqueness index — Admin SDK only
+    match /romi_ids/{romiId} {
+      allow read, write: if false;
+    }
+
+    // Server mutation idempotency store — Admin SDK only
+    match /idempotency_keys/{keyId} {
+      allow read, write: if false;
+    }
+
+    // Trips & live GPS breadcrumb points — owner read/write
+    match /trips/{tripId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      match /points/{pointId} {
+        allow read, write: if isSignedIn()
+          && get(/databases/$(database)/documents/trips/$(tripId)).data.userId == request.auth.uid;
+      }
+    }
+
+    // Personal safety/infra issue reports — owner read/create, no client tamper/delete
+    match /issues/{issueId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Coarse (~200m grid) anonymized public issue heatmap — public read, Admin SDK write only
+    match /public_issues_coarse/{issueId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Real-time station crowd reports — authenticated read, validated owner create
+    match /crowd_reports/{reportId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.level is int
+        && request.resource.data.level >= 0
+        && request.resource.data.level <= 100;
+      allow update, delete: if false;
+    }
+
+    // SOS events — owner read, Admin SDK write only
+    match /sos_events/{sosId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+    }
+
+    // Saathi agent conversation messages — owner read, Admin SDK write only
+    match /agent_messages/{msgId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,1784 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "OpenStreetMap Overpass (Pune + PCMC)",
+    "bbox": [
+      73.72,
+      18.4,
+      74,
+      18.65
+    ],
+    "generatedAt": "2026-12-05T05:06:02.513Z",
+    "count": 68
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.9174,
+          18.507561
+        ]
+      },
+      "properties": {
+        "id": "osm-node-280430828",
+        "osmId": 280430828,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.507561,
+        "lng": 73.9174,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.878856,
+          18.524425
+        ]
+      },
+      "properties": {
+        "id": "osm-node-674930856",
+        "osmId": 674930856,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Council Hall Police Station",
+        "lat": 18.524425,
+        "lng": 73.878856,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.843892,
+          18.513178
+        ]
+      },
+      "properties": {
+        "id": "osm-node-678444711",
+        "osmId": 678444711,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Sambhaji Police Chowki",
+        "lat": 18.513178,
+        "lng": 73.843892,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.840381,
+          18.514141
+        ]
+      },
+      "properties": {
+        "id": "osm-node-1534465625",
+        "osmId": 1534465625,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Deccan Gymkhana Police Chowki",
+        "lat": 18.514141,
+        "lng": 73.840381,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.799361,
+          18.601556
+        ]
+      },
+      "properties": {
+        "id": "osm-node-1703723978",
+        "osmId": 1703723978,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Pimple Saudagar Police Statiom",
+        "lat": 18.601556,
+        "lng": 73.799361,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.862191,
+          18.516175
+        ]
+      },
+      "properties": {
+        "id": "osm-node-1909536882",
+        "osmId": 1909536882,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Ganesh Peth Police station",
+        "lat": 18.516175,
+        "lng": 73.862191,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.849701,
+          18.489602
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2027713730",
+        "osmId": 2027713730,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Laxminagar Police chowky",
+        "lat": 18.489602,
+        "lng": 73.849701,
+        "address": "Golwalkar Guruji Path, Pune, 411009",
+        "phone": null,
+        "openingHours": "24/7",
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.738707,
+          18.591748
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2146313490",
+        "osmId": 2146313490,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Hinjawadi Police Chowki",
+        "lat": 18.591748,
+        "lng": 73.738707,
+        "address": "HPRQ+JGH, Hinjawadi Phase 2 Rd, Hinjawadi Village, Hinjawadi, Pimpri-Chinchwad, Maharashtra 411057, Hinjawadi Phase 2 Road",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.895797,
+          18.552799
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2183543117",
+        "osmId": 2183543117,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Yerawada Police Station",
+        "lat": 18.552799,
+        "lng": 73.895797,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.847842,
+          18.522236
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2289023583",
+        "osmId": 2289023583,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Balagandharva Police Station",
+        "lat": 18.522236,
+        "lng": 73.847842,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.868857,
+          18.514876
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2289023585",
+        "osmId": 2289023585,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Sant Kabir Police Station",
+        "lat": 18.514876,
+        "lng": 73.868857,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.848776,
+          18.511393
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2410718625",
+        "osmId": 2410718625,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Perugate Police Chowki",
+        "lat": 18.511393,
+        "lng": 73.848776,
+        "address": "1224, Tatyasaheb Karandikar Path, Pune, 411030",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.826215,
+          18.498433
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2509520919",
+        "osmId": 2509520919,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Alankar Police Chowki",
+        "lat": 18.498433,
+        "lng": 73.826215,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.844603,
+          18.505206
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2517303173",
+        "osmId": 2517303173,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Senadatta Police Chowki",
+        "lat": 18.505206,
+        "lng": 73.844603,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.847865,
+          18.5162
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2550695929",
+        "osmId": 2550695929,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Narayan Peth Police Chowki",
+        "lat": 18.5162,
+        "lng": 73.847865,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.845425,
+          18.557192
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2694489803",
+        "osmId": 2694489803,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Khadki Police Station",
+        "lat": 18.557192,
+        "lng": 73.845425,
+        "address": "Pune, 411020",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.856038,
+          18.520476
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2868930213",
+        "osmId": 2868930213,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Kasba Peth Police Chowki",
+        "lat": 18.520476,
+        "lng": 73.856038,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.824599,
+          18.506451
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2868930215",
+        "osmId": 2868930215,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Paud Phata Police Chowki",
+        "lat": 18.506451,
+        "lng": 73.824599,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.859159,
+          18.500792
+        ]
+      },
+      "properties": {
+        "id": "osm-node-2935676185",
+        "osmId": 2935676185,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Swargate Police Station",
+        "lat": 18.500792,
+        "lng": 73.859159,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.869689,
+          18.520318
+        ]
+      },
+      "properties": {
+        "id": "osm-node-3337848240",
+        "osmId": 3337848240,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Samarth Police Station",
+        "lat": 18.520318,
+        "lng": 73.869689,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.850024,
+          18.520009
+        ]
+      },
+      "properties": {
+        "id": "osm-node-3337848241",
+        "osmId": 3337848241,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Shaniwar Peth Police Chowki",
+        "lat": 18.520009,
+        "lng": 73.850024,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.833306,
+          18.514522
+        ]
+      },
+      "properties": {
+        "id": "osm-node-3386030401",
+        "osmId": 3386030401,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Prabhat Police Chowki",
+        "lat": 18.514522,
+        "lng": 73.833306,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.815472,
+          18.463782
+        ]
+      },
+      "properties": {
+        "id": "osm-node-4405664297",
+        "osmId": 4405664297,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Singhgarh Police Chauki",
+        "lat": 18.463782,
+        "lng": 73.815472,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.844857,
+          18.544938
+        ]
+      },
+      "properties": {
+        "id": "osm-node-4547351989",
+        "osmId": 4547351989,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Crime branch",
+        "lat": 18.544938,
+        "lng": 73.844857,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.840267,
+          18.501002
+        ]
+      },
+      "properties": {
+        "id": "osm-node-5253713305",
+        "osmId": 5253713305,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Dattawadi Police Chowki",
+        "lat": 18.501002,
+        "lng": 73.840267,
+        "address": null,
+        "phone": "+91-100",
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.89046,
+          18.465981
+        ]
+      },
+      "properties": {
+        "id": "osm-node-5302827826",
+        "osmId": 5302827826,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Kondhwa Police Station",
+        "lat": 18.465981,
+        "lng": 73.89046,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": "https://www.punepolice.gov.in/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.878905,
+          18.533987
+        ]
+      },
+      "properties": {
+        "id": "osm-node-6116290226",
+        "osmId": 6116290226,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Mangaldas Police Chowki",
+        "lat": 18.533987,
+        "lng": 73.878905,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.842517,
+          18.64789
+        ]
+      },
+      "properties": {
+        "id": "osm-node-7011007177",
+        "osmId": 7011007177,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.64789,
+        "lng": 73.842517,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.795019,
+          18.639873
+        ]
+      },
+      "properties": {
+        "id": "osm-node-7083553571",
+        "osmId": 7083553571,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "PCMC Police Station",
+        "lat": 18.639873,
+        "lng": 73.795019,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.899796,
+          18.53935
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10054125792",
+        "osmId": 10054125792,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Koregaon Police Chowki",
+        "lat": 18.53935,
+        "lng": 73.899796,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.82246,
+          18.540655
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10172966014",
+        "osmId": 10172966014,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Centre for Police Research - CPR,",
+        "lat": 18.540655,
+        "lng": 73.82246,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.779613,
+          18.522592
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219138027",
+        "osmId": 10219138027,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Bavdhan Police Chowki",
+        "lat": 18.522592,
+        "lng": 73.779613,
+        "address": "NDA Pashan Rd, Ram Nagar,, Bavdhan, Pune, 411021",
+        "phone": "+91-020-22934622",
+        "openingHours": "24/7",
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.986854,
+          18.581825
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219198246",
+        "osmId": 10219198246,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "police station Wagoli;Wagoli police station",
+        "lat": 18.581825,
+        "lng": 73.986854,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.978236,
+          18.572673
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219198248",
+        "osmId": 10219198248,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Unit 6 Police Station",
+        "lat": 18.572673,
+        "lng": 73.978236,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.986526,
+          18.581217
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219230643",
+        "osmId": 10219230643,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "wagoli police station",
+        "lat": 18.581217,
+        "lng": 73.986526,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.979084,
+          18.571317
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219230644",
+        "osmId": 10219230644,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.571317,
+        "lng": 73.979084,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.928086,
+          18.557096
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10219230645",
+        "osmId": 10219230645,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Chandan nagar police",
+        "lat": 18.557096,
+        "lng": 73.928086,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.765311,
+          18.607337
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10302381890",
+        "osmId": 10302381890,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Wakad Police Station",
+        "lat": 18.607337,
+        "lng": 73.765311,
+        "address": null,
+        "phone": "02027261120",
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.779996,
+          18.629324
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10304957656",
+        "osmId": 10304957656,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Chinchwad Police Station",
+        "lat": 18.629324,
+        "lng": 73.779996,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.877527,
+          18.564672
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10610500277",
+        "osmId": 10610500277,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Vishrantwadi Police Station",
+        "lat": 18.564672,
+        "lng": 73.877527,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.755452,
+          18.6419
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10657354394",
+        "osmId": 10657354394,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station Ravet",
+        "lat": 18.6419,
+        "lng": 73.755452,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.75756,
+          18.59205
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10725513809",
+        "osmId": 10725513809,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Wakad Police Chowky",
+        "lat": 18.59205,
+        "lng": 73.75756,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.815639,
+          18.578593
+        ]
+      },
+      "properties": {
+        "id": "osm-node-10807210956",
+        "osmId": 10807210956,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Sangvi Police Station",
+        "lat": 18.578593,
+        "lng": 73.815639,
+        "address": "Pimple Gurav-Navi Sangvi Road, Pune, 411027",
+        "phone": null,
+        "openingHours": "24/7",
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.832795,
+          18.468983
+        ]
+      },
+      "properties": {
+        "id": "osm-node-11330878781",
+        "osmId": 11330878781,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Vadgaon Budruk Police Chowki",
+        "lat": 18.468983,
+        "lng": 73.832795,
+        "address": "pune, 411051",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.802475,
+          18.506629
+        ]
+      },
+      "properties": {
+        "id": "osm-node-11786140865",
+        "osmId": 11786140865,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Kothrud Police Station",
+        "lat": 18.506629,
+        "lng": 73.802475,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.850013,
+          18.529982
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13616220311",
+        "osmId": 13616220311,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "ShivajiNagar Police Station",
+        "lat": 18.529982,
+        "lng": 73.850013,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.905636,
+          18.554555
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13629443264",
+        "osmId": 13629443264,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Ramwadi Police Station",
+        "lat": 18.554555,
+        "lng": 73.905636,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.799092,
+          18.601819
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13638581251",
+        "osmId": 13638581251,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station Pimple Saudagar",
+        "lat": 18.601819,
+        "lng": 73.799092,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.843659,
+          18.457423
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13851770436",
+        "osmId": 13851770436,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.457423,
+        "lng": 73.843659,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.895302,
+          18.535758
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13955649584",
+        "osmId": 13955649584,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Koregaon Park Police Station",
+        "lat": 18.535758,
+        "lng": 73.895302,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.93117,
+          18.52014
+        ]
+      },
+      "properties": {
+        "id": "osm-node-14017739061",
+        "osmId": 14017739061,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Magarpatta City Police Station",
+        "lat": 18.52014,
+        "lng": 73.93117,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.837372,
+          18.571809
+        ]
+      },
+      "properties": {
+        "id": "osm-node-14160120803",
+        "osmId": 14160120803,
+        "osmType": "node",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.571809,
+        "lng": 73.837372,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.849652,
+          18.489464
+        ]
+      },
+      "properties": {
+        "id": "osm-way-192206270",
+        "osmId": 192206270,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Sahakarnagar Police Station",
+        "lat": 18.489464,
+        "lng": 73.849652,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.822832,
+          18.543635
+        ]
+      },
+      "properties": {
+        "id": "osm-way-218691368",
+        "osmId": 218691368,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Chavan Nagar - Pune Rural Police Headquarters",
+        "lat": 18.543635,
+        "lng": 73.822832,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.855842,
+          18.516443
+        ]
+      },
+      "properties": {
+        "id": "osm-way-264444880",
+        "osmId": 264444880,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Faraskhana Police Station",
+        "lat": 18.516443,
+        "lng": 73.855842,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.848173,
+          18.492916
+        ]
+      },
+      "properties": {
+        "id": "osm-way-360474279",
+        "osmId": 360474279,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Dattawadi Police Station",
+        "lat": 18.492916,
+        "lng": 73.848173,
+        "address": "Pune, 411009",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.81386,
+          18.473071
+        ]
+      },
+      "properties": {
+        "id": "osm-way-365655187",
+        "osmId": 365655187,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Sinhagad Road Police Station",
+        "lat": 18.473071,
+        "lng": 73.81386,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.825753,
+          18.54613
+        ]
+      },
+      "properties": {
+        "id": "osm-way-641670813",
+        "osmId": 641670813,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Chaturshringi Police Station",
+        "lat": 18.54613,
+        "lng": 73.825753,
+        "address": "Vidhyapeeth Road, Ganeshkhind Road, Near Pune University, Ganeshkhind, विद्यापीठ रस्ता, Pune, 411007",
+        "phone": "020 2565 5335",
+        "openingHours": "24/7",
+        "wheelchair": "unknown",
+        "website": "https://punepolice.gov.in"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.774897,
+          18.568659
+        ]
+      },
+      "properties": {
+        "id": "osm-way-652054928",
+        "osmId": 652054928,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Baner Police Station",
+        "lat": 18.568659,
+        "lng": 73.774897,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.862564,
+          18.519462
+        ]
+      },
+      "properties": {
+        "id": "osm-way-706927370",
+        "osmId": 706927370,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Somwar Peth Police Station सोमवार पेठ पोलिस स्टेशन",
+        "lat": 18.519462,
+        "lng": 73.862564,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.777488,
+          18.511313
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1028611648",
+        "osmId": 1028611648,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Bavdhan Police Station",
+        "lat": 18.511313,
+        "lng": 73.777488,
+        "address": "Lane 2, Pune, 411021",
+        "phone": "+91-8856-062100",
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.798106,
+          18.538216
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1032594150",
+        "osmId": 1032594150,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Pashan Police station",
+        "lat": 18.538216,
+        "lng": 73.798106,
+        "address": "Dr. Homi Bhabha Marg, Pune",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.88952,
+          18.464748
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1041721250",
+        "osmId": 1041721250,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Kondhwa traffic police chowky",
+        "lat": 18.464748,
+        "lng": 73.88952,
+        "address": "Kondhwa Road, Pune, 411048",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.735694,
+          18.586117
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1098988707",
+        "osmId": 1098988707,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Hinjawadi police station",
+        "lat": 18.586117,
+        "lng": 73.735694,
+        "address": "Hinjawadi Phase 1 road, Pune, 411057",
+        "phone": null,
+        "openingHours": "24/7",
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.736937,
+          18.5866
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1222440025",
+        "osmId": 1222440025,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Police Station",
+        "lat": 18.5866,
+        "lng": 73.736937,
+        "address": null,
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.94749,
+          18.549028
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1430470190",
+        "osmId": 1430470190,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Kharadi Police Station",
+        "lat": 18.549028,
+        "lng": 73.94749,
+        "address": "Kharadi Pune, 411014",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.871109,
+          18.493332
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1466751926",
+        "osmId": 1466751926,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Maharshi Nagar Police Chowki",
+        "lat": 18.493332,
+        "lng": 73.871109,
+        "address": "Irawati Karve Marg, PUNE, 411037",
+        "phone": "+91 20 24261871",
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.842194,
+          18.495647
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1550975455",
+        "osmId": 1550975455,
+        "osmType": "way",
+        "category": "police",
+        "kind": "police",
+        "subcategory": "police",
+        "name": "Parvati0 police station",
+        "lat": 18.495647,
+        "lng": 73.842194,
+        "address": "Janata Vasahat Road",
+        "phone": null,
+        "openingHours": null,
+        "wheelchair": "unknown",
+        "website": null
+      }
+    }
+  ]
+}

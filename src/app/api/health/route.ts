@@ -12,7 +12,7 @@ export async function GET(): Promise<NextResponse> {
   const firebaseProjectId =
     process.env.FIREBASE_ADMIN_PROJECT_ID?.trim() ||
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() ||
-    "gdp-event-jmgah5";
+    "romi-e2521";
 
   return NextResponse.json(
     {

@@ -96,7 +96,7 @@ jobs:
           flags: >-
             --port=8080
             --allow-unauthenticated
-            --set-env-vars=GCP_PROJECT_ID=inlaid-micron-471322-u5,GCP_PROJECT_NUMBER=944613412108,GCP_REGION=asia-southeast1,CLOUD_RUN_SERVICE=romi-web,FIREBASE_DATABASE_REGION=asia-southeast1,FIREBASE_ADMIN_PROJECT_ID=gdp-event-jmgah5,GEMINI_MODEL=gemini-2.5-flash,GEMINI_LIVE_MODEL=gemini-2.5-flash-native-audio-preview-12-2025,SARVAM_BASE_URL=https://api.sarvam.ai,SARVAM_CHAT_MODEL=sarvam-105b,SARVAM_STT_MODEL=saarika:v2.5,SARVAM_TTS_MODEL=bulbul:v3
+            --set-env-vars=GCP_PROJECT_ID=gdp-event-jmgah5,GCP_PROJECT_NUMBER=944613412108,GCP_REGION=asia-southeast1,CLOUD_RUN_SERVICE=romi-web,FIREBASE_DATABASE_REGION=asia-southeast1,FIREBASE_ADMIN_PROJECT_ID=romi-e2521,GEMINI_MODEL=gemini-2.5-flash,GEMINI_LIVE_MODEL=gemini-2.5-flash-native-audio-preview-12-2025,SARVAM_BASE_URL=https://api.sarvam.ai,SARVAM_CHAT_MODEL=sarvam-105b,SARVAM_STT_MODEL=saarika:v2.5,SARVAM_TTS_MODEL=bulbul:v3
             --set-secrets=GEMINI_API_KEY=GEMINI_API_KEY:latest,SARVAM_API_KEY=SARVAM_API_KEY:latest,ORS_API_KEY=ORS_API_KEY:latest,PAN_ENCRYPTION_KEY=PAN_ENCRYPTION_KEY:latest,SESSION_COOKIE_SECRET=SESSION_COOKIE_SECRET:latest,NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=NEXT_SERVER_ACTIONS_ENCRYPTION_KEY:latest,FIREBASE_ADMIN_CLIENT_EMAIL=FIREBASE_ADMIN_CLIENT_EMAIL:latest,FIREBASE_ADMIN_PRIVATE_KEY=FIREBASE_ADMIN_PRIVATE_KEY:latest
 
       - name: Smoke check /api/health

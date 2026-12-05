@@ -4,9 +4,9 @@ import { getPublicEnv, getServerEnv } from "@/lib/env";
 
 const REQUIRED_PUBLIC_ENV = {
   NEXT_PUBLIC_FIREBASE_API_KEY: "test-api-key",
-  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "gdp-event-jmgah5.firebaseapp.com",
-  NEXT_PUBLIC_FIREBASE_PROJECT_ID: "gdp-event-jmgah5",
-  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "gdp-event-jmgah5.firebasestorage.app",
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "romi-e2521.firebaseapp.com",
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: "romi-e2521",
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "romi-e2521.firebasestorage.app",
   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "1234567890",
   NEXT_PUBLIC_FIREBASE_APP_ID: "1:1234567890:web:abcdef",
 };
@@ -31,7 +31,7 @@ describe("env validation", () => {
     });
 
     const pub = getPublicEnv();
-    expect(pub.NEXT_PUBLIC_FIREBASE_PROJECT_ID).toBe("gdp-event-jmgah5");
+    expect(pub.NEXT_PUBLIC_FIREBASE_PROJECT_ID).toBe("romi-e2521");
     expect(pub.NEXT_PUBLIC_FIREBASE_API_KEY).toBe("test-api-key");
     expect(pub.NEXT_PUBLIC_MAP_STYLE_URL).toBe(
       "https://tiles.openfreemap.org/styles/liberty",

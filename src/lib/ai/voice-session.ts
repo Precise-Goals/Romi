@@ -246,16 +246,19 @@ export class SaathiVoiceSession {
     if (!this.mediaStream || this.closed) return;
     if (this.mediaRecorder && this.mediaRecorder.state !== "inactive") return;
 
-    const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-      ? "audio/webm;codecs=opus"
-      : "audio/webm";
-    const recorder = new MediaRecorder(this.mediaStream, { mimeType });
+    const mimeType = "audio/webm";
+    const recorder = new MediaRecorder(this.mediaStream, {
+      mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : "audio/webm",
+    });
     this.audioChunks = [];
     recorder.ondataavailable = (ev) => {
       if (ev.data.size > 0) this.audioChunks.push(ev.data);
     };
     recorder.onstop = () => {
-      const blob = new Blob(this.audioChunks, { type: mimeType });
+      // Force clean audio/webm without ;codecs=opus in blob type
+      const blob = new Blob(this.audioChunks, { type: "audio/webm" });
       this.audioChunks = [];
       if (!this.closed && blob.size > 1500) {
         void this.sendSarvamTurn(blob);

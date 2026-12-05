@@ -72,7 +72,7 @@ const serverEnvSchema = z.object({
   ),
   SARVAM_CHAT_MODEL: z.preprocess(
     (val) => (typeof val === "string" ? emptyToUndefined(val) : val),
-    z.string().min(1).default("sarvam-m"),
+    z.string().min(1).default("sarvam-105b"),
   ),
   SARVAM_STT_MODEL: z.preprocess(
     (val) => (typeof val === "string" ? emptyToUndefined(val) : val),

@@ -15,9 +15,9 @@ COPY . .
 # Public client-side build arguments only — never bake server secrets into layers.
 # Defaults allow zero-config Cloud Run "Build type: Dockerfile" from master branch.
 ARG NEXT_PUBLIC_FIREBASE_API_KEY="AIzaSyDxW1witR279P-S53jrc1uGeZjjd0ZUuXo"
-ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="romi-e2521.firebaseapp.com"
-ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID="romi-e2521"
-ARG NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="romi-e2521.firebasestorage.app"
+ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="gdp-event-jmgah5.firebaseapp.com"
+ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID="gdp-event-jmgah5"
+ARG NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="gdp-event-jmgah5.firebasestorage.app"
 ARG NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="1069140013550"
 ARG NEXT_PUBLIC_FIREBASE_APP_ID="1:1069140013550:web:9edddd9b715e804bae1eff"
 ARG NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="G-17384Z035N"

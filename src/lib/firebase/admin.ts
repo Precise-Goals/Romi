@@ -77,7 +77,7 @@ export function getAdminApp(): App {
 
   // Firebase Emulator mode (FIRESTORE_EMULATOR_HOST set without static service account)
   return initializeApp({
-    projectId: projectId || "romi-e2521",
+    projectId: projectId || "gdp-event-jmgah5",
     ...(storageBucket ? { storageBucket } : {}),
   });
 }

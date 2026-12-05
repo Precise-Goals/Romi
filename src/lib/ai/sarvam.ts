@@ -274,8 +274,27 @@ export async function transcribeSarvamStt(params: {
   const timer = setTimeout(() => controller.abort(), SARVAM_TIMEOUT_MS);
 
   try {
+    const rawBuffer = Buffer.from(await params.audioBlob.arrayBuffer());
+    // Strip codec parameters like ;codecs=opus which causes Sarvam 400
+    const rawType = params.audioBlob.type || "audio/webm";
+    let cleanType = (rawType.split(";")[0] ?? "audio/webm").trim().toLowerCase();
+    if (!cleanType || cleanType === "application/octet-stream") {
+      cleanType = "audio/webm";
+    }
+
+    let outFilename = params.filename ?? "audio.webm";
+    if (cleanType === "audio/wav" || cleanType === "audio/x-wav") {
+      outFilename = outFilename.endsWith(".wav") ? outFilename : `${outFilename}.wav`;
+    } else if (cleanType === "audio/mp3" || cleanType === "audio/mpeg") {
+      outFilename = outFilename.endsWith(".mp3") ? outFilename : `${outFilename}.mp3`;
+    } else if (cleanType === "audio/webm") {
+      outFilename = outFilename.endsWith(".webm") ? outFilename : `${outFilename}.webm`;
+    }
+
+    const cleanBlob = new Blob([rawBuffer], { type: cleanType });
+
     const form = new FormData();
-    form.append("file", params.audioBlob, params.filename ?? "audio.webm");
+    form.append("file", cleanBlob, outFilename);
     form.append("model", cfg.sttModel);
     if (params.language) {
       form.append("language_code", toSarvamLanguageCode(params.language));

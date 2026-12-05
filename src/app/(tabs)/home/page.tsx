@@ -30,6 +30,7 @@ import {
 } from "@/components/glass";
 import { computeCrowdScore, type CrowdLabel } from "@/lib/crowd";
 import type { PuneMobilityItem } from "@/lib/data/puneData";
+import { getFirebaseAuth } from "@/lib/firebase/client";
 
 const PUNE_CENTER = { lat: 18.5204, lng: 73.8567 };
 
@@ -37,6 +38,11 @@ interface ProfileSummary {
   uid: string;
   romiId: string;
   firstName: string;
+  fullName?: string;
+  email?: string;
+  designation?: string;
+  workplace?: string;
+  preferredLanguage?: "en" | "hi" | "mr";
   homeStation?: string | null;
 }
 
@@ -155,23 +161,60 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/profile", { cache: "no-store" })
-      .then(async (res) => {
-        if (!res.ok) return null;
-        return (await res.json()) as { profile?: ProfileSummary };
-      })
-      .then((data) => {
+    const loadProfile = async () => {
+      try {
+        const headers: Record<string, string> = {};
+        const currentUser = getFirebaseAuth().currentUser;
+        if (currentUser) {
+          const token = await currentUser.getIdToken();
+          headers.Authorization = `Bearer ${token}`;
+        }
+        const res = await fetch("/api/profile", {
+          cache: "no-store",
+          headers,
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { profile?: ProfileSummary };
         if (active && data?.profile) {
           setProfile(data.profile);
         }
-      })
-      .catch(() => {
+      } catch {
         // Non-blocking on Home if unauthenticated
-      });
+      }
+    };
+    void loadProfile();
     return () => {
       active = false;
     };
   }, []);
+
+  const handleProfilePatch = async (patch: {
+    preferredLanguage?: "en" | "hi" | "mr";
+    homeStation?: string;
+  }) => {
+    try {
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      const currentUser = getFirebaseAuth().currentUser;
+      if (currentUser) {
+        const token = await currentUser.getIdToken();
+        headers.Authorization = `Bearer ${token}`;
+      }
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as { profile?: ProfileSummary };
+      if (data?.profile) {
+        setProfile(data.profile);
+      }
+    } catch {
+      // Non-blocking quick preference update
+    }
+  };
 
   const loadWeather = useCallback(async () => {
     setWeatherLoading(true);
@@ -614,6 +657,21 @@ export default function HomePage() {
               </div>
               <Sparkles className="h-5 w-5 text-neutral-900 dark:text-neutral-100" strokeWidth={1.75} />
             </div>
+            {profile?.fullName && (
+              <p className="mt-2 text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">
+                {profile.fullName}
+              </p>
+            )}
+            {profile?.email && (
+              <p className="text-[12px] text-neutral-600 dark:text-neutral-400">
+                {profile.email}
+              </p>
+            )}
+            {(profile?.designation || profile?.workplace) && (
+              <p className="mt-1 text-[12px] text-neutral-600 dark:text-neutral-300">
+                {[profile.designation, profile.workplace].filter(Boolean).join(" · ")}
+              </p>
+            )}
             {profile?.homeStation && (
               <p className="mt-2 text-[13px] text-neutral-600 dark:text-neutral-300">
                 Home station:{" "}
@@ -622,6 +680,57 @@ export default function HomePage() {
                 </span>
               </p>
             )}
+
+            <div className="mt-4 space-y-3 border-t border-neutral-200/70 dark:border-neutral-800 pt-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400">
+                  Preferred Language
+                </span>
+                <div className="flex gap-1.5">
+                  {(["en", "hi", "mr"] as const).map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => void handleProfilePatch({ preferredLanguage: lang })}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase transition ${
+                        (profile?.preferredLanguage ?? "en") === lang
+                          ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+                          : "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                      }`}
+                    >
+                      {lang}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="home-station-select"
+                  className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400"
+                >
+                  Home Station
+                </label>
+                <select
+                  id="home-station-select"
+                  value={profile?.homeStation ?? ""}
+                  onChange={(e) => {
+                    if (e.target.value) {
+                      void handleProfilePatch({ homeStation: e.target.value });
+                    }
+                  }}
+                  className="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2.5 py-1 text-[12px] font-medium text-neutral-900 dark:text-neutral-100"
+                >
+                  <option value="">Select station</option>
+                  <option value="Shivajinagar">Shivajinagar</option>
+                  <option value="Pune Junction">Pune Junction</option>
+                  <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+                  <option value="Kothrud">Kothrud</option>
+                  <option value="Hinjewadi">Hinjewadi</option>
+                  <option value="Swargate">Swargate</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

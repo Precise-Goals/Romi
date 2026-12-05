@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { Mic } from "lucide-react";
 import type { VoiceEngineState } from "@/lib/ai/voice-session";
 
 export interface LiquidOrbProps {
@@ -17,144 +18,110 @@ export function LiquidOrb({
   const reducedMotion = useReducedMotion();
   const isLarge = size === "lg";
   const containerDim = isLarge ? "h-64 w-64" : "h-16 w-16";
-  const orbDim = isLarge ? "h-40 w-40" : "h-12 w-12";
 
   const isSpeaking = state === "speaking";
   const isListening = state === "listening";
   const isProcessing = state === "processing";
   const isEmergency = state === "emergency";
-  const isError = state === "error";
 
-  // Dynamic scale response to microphone/audio volume
-  const primaryScale = reducedMotion
-    ? 1
+  const level = Math.min(1, Math.max(0, audioLevel));
+
+  // 3 concentric rings with 3 different opacities/transparencies
+  const rings = [
+    {
+      sizeClass: isLarge ? "h-56 w-56" : "h-16 w-16",
+      baseScale: isSpeaking ? 1.08 + level * 0.22 : isListening ? 1.03 + level * 0.14 : 1,
+      opacity: isSpeaking ? [0.12, 0.24, 0.12] : isListening ? [0.08, 0.16, 0.08] : [0.06, 0.12, 0.06],
+      duration: isSpeaking ? 1.8 : isProcessing ? 2.4 : 3.2,
+      delay: 0.3,
+      bgClass: "bg-white/10 border border-white/20 dark:bg-white/10 dark:border-white/20",
+    },
+    {
+      sizeClass: isLarge ? "h-44 w-44" : "h-14 w-14",
+      baseScale: isSpeaking ? 1.06 + level * 0.16 : isListening ? 1.02 + level * 0.1 : 1,
+      opacity: isSpeaking ? [0.22, 0.38, 0.22] : isListening ? [0.16, 0.28, 0.16] : [0.12, 0.2, 0.12],
+      duration: isSpeaking ? 1.5 : isProcessing ? 2.0 : 2.8,
+      delay: 0.15,
+      bgClass: "bg-white/20 border border-white/35 dark:bg-white/20 dark:border-white/35",
+    },
+    {
+      sizeClass: isLarge ? "h-32 w-32" : "h-11 w-11",
+      baseScale: isSpeaking ? 1.04 + level * 0.12 : isListening ? 1.01 + level * 0.08 : 1,
+      opacity: isSpeaking ? [0.35, 0.55, 0.35] : isListening ? [0.28, 0.44, 0.28] : [0.22, 0.34, 0.22],
+      duration: isSpeaking ? 1.2 : isProcessing ? 1.6 : 2.4,
+      delay: 0,
+      bgClass: "bg-white/35 border border-white/55 dark:bg-white/35 dark:border-white/55",
+    },
+  ];
+
+  const coreDim = isLarge ? "h-20 w-20" : "h-9 w-9";
+  const iconDim = isLarge ? "h-8 w-8" : "h-4 w-4";
+
+  const statusLabel = isListening
+    ? "Listening"
     : isSpeaking
-      ? 1.05 + audioLevel * 0.18
-      : isListening
-        ? 1.02 + audioLevel * 0.12
-        : isProcessing
-          ? 1.04
-          : 1;
-
-  // Multi-ring elemental waves for talkative live experience
-  const wave1Scale = reducedMotion ? 1 : isSpeaking ? 1.35 + audioLevel * 0.45 : isListening ? 1.15 + audioLevel * 0.25 : 1;
-  const wave2Scale = reducedMotion ? 1 : isSpeaking ? 1.6 + audioLevel * 0.6 : isListening ? 1.25 + audioLevel * 0.35 : 1;
+      ? "Speaking"
+      : isProcessing
+        ? "Thinking"
+        : state === "connecting" || state === "unlocking"
+          ? "Connecting"
+          : isEmergency
+            ? "SOS"
+            : "Ready";
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center ${containerDim}`}
+      className={`relative inline-flex flex-col items-center justify-center ${containerDim}`}
       aria-label={`Saathi voice orb (${state})`}
     >
-      {/* Outer Elemental Wave 2 (Aura expansion) */}
-      {!reducedMotion && isLarge && (isSpeaking || isListening || isProcessing) && (
-        <motion.div
-          animate={{
-            scale: [wave2Scale * 0.95, wave2Scale * 1.08, wave2Scale * 0.95],
-            opacity: isSpeaking ? [0.15, 0.35, 0.15] : isListening ? [0.08, 0.2, 0.08] : [0.05, 0.12, 0.05],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: isSpeaking ? 2.2 : isProcessing ? 3.5 : 4.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute h-52 w-52 rounded-full border border-neutral-900/15 dark:border-white/15 bg-gradient-to-tr from-neutral-500/10 via-neutral-400/5 to-transparent blur-md"
-        />
-      )}
-
-      {/* Mid Elemental Wave 1 (Pulsing halo) */}
-      {!reducedMotion && isLarge && (
-        <motion.div
-          animate={{
-            scale: [wave1Scale * 0.98, wave1Scale * 1.06, wave1Scale * 0.98],
-            opacity: isSpeaking ? [0.25, 0.55, 0.25] : isListening ? [0.15, 0.35, 0.15] : [0.1, 0.2, 0.1],
-            rotate: [360, 180, 0],
-          }}
-          transition={{
-            duration: isSpeaking ? 1.8 : 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute h-46 w-46 rounded-full border border-neutral-900/25 dark:border-white/25 bg-neutral-900/5 dark:bg-white/5 blur-sm"
-        />
-      )}
-
-      {/* Core Animated Orb */}
-      <motion.div
-        animate={{ scale: primaryScale }}
-        transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative ${orbDim} rounded-full p-[2px] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_50px_-10px_rgba(255,255,255,0.12)]`}
-        style={{
-          background: isEmergency
-            ? "linear-gradient(135deg, #000 0%, #737373 50%, #000 100%)"
-            : isError
-              ? "linear-gradient(135deg, #525252 0%, #a3a3a3 50%, #525252 100%)"
-              : "linear-gradient(135deg, #171717 0%, #737373 50%, #171717 100%)",
-        }}
-      >
-        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-950 backdrop-blur-2xl">
-          {/* Inner ambient fluid swirl */}
-          {!reducedMotion && (
-            <motion.div
-              animate={{
-                rotate: [0, 360],
-                scale: isSpeaking ? [1, 1.15, 1] : [1, 1.05, 1],
-              }}
-              transition={{
-                rotate: { duration: 8, repeat: Infinity, ease: "linear" },
-                scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
-              }}
-              aria-hidden="true"
-              className="absolute inset-1 rounded-full bg-gradient-to-tr from-neutral-300/40 via-neutral-200/20 to-neutral-300/40 dark:from-neutral-800/60 dark:via-neutral-700/30 dark:to-neutral-800/60 blur-md pointer-events-none"
-            />
-          )}
-
-          {/* Live Soundwave Frequency Bars when speaking or listening */}
-          {isLarge && (
-            <div className="relative z-10 flex items-center justify-center gap-1 mb-1.5 h-6">
-              {[0.3, 0.6, 1, 0.7, 0.4].map((multiplier, idx) => {
-                const dynamicHeight = isSpeaking
-                  ? Math.max(4, 24 * multiplier * (0.3 + audioLevel * 0.7))
-                  : isListening
-                    ? Math.max(3, 14 * multiplier * (0.2 + audioLevel * 0.8))
-                    : isProcessing
-                      ? 6 + Math.sin(idx + Date.now() / 200) * 4
-                      : 3;
-
-                return (
-                  <motion.span
-                    key={idx}
-                    animate={{ height: dynamicHeight }}
-                    transition={{ duration: 0.1, ease: "easeOut" }}
-                    className="w-[3px] rounded-full bg-neutral-900 dark:bg-neutral-100"
-                  />
-                );
-              })}
-            </div>
-          )}
-
-          <div
+      <div className="relative flex items-center justify-center">
+        {rings.map((ring, idx) => (
+          <motion.div
+            key={idx}
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border border-neutral-900/10 dark:border-white/10"
+            animate={
+              reducedMotion
+                ? { scale: 1, opacity: ring.opacity[0] }
+                : {
+                    scale: [ring.baseScale * 0.96, ring.baseScale * 1.04, ring.baseScale * 0.96],
+                    opacity: ring.opacity,
+                  }
+            }
+            transition={{
+              duration: ring.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: ring.delay,
+            }}
+            className={`pointer-events-none absolute rounded-full backdrop-blur-md ${ring.sizeClass} ${ring.bgClass}`}
           />
+        ))}
 
-          <span className="relative z-10 text-[11px] font-bold tracking-widest text-neutral-900 dark:text-neutral-100 uppercase tabular-nums">
-            {isListening
-              ? "Listening"
-              : isSpeaking
-                ? "Speaking"
-                : isProcessing
-                  ? "Thinking"
-                  : state === "connecting" || state === "unlocking"
-                    ? "Connecting"
-                    : isEmergency
-                      ? "SOS"
-                      : isError
-                        ? "Offline"
-                        : "Saathi"}
-          </span>
-        </div>
-      </motion.div>
+        {/* Center minimal black voice icon on crisp white core */}
+        <motion.div
+          animate={
+            reducedMotion
+              ? { scale: 1 }
+              : {
+                  scale: isSpeaking
+                    ? 1.04 + level * 0.1
+                    : isListening
+                      ? 1.02 + level * 0.06
+                      : 1,
+                }
+          }
+          transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className={`relative z-10 flex items-center justify-center rounded-full bg-white shadow-[0_12px_36px_rgba(0,0,0,0.18)] ${coreDim}`}
+        >
+          <Mic className={`${iconDim} text-black`} strokeWidth={2} />
+        </motion.div>
+      </div>
+
+      {isLarge && (
+        <span className="relative z-10 mt-14 text-[11px] font-bold tracking-widest text-[var(--ink-primary)] uppercase tabular-nums">
+          {statusLabel}
+        </span>
+      )}
     </div>
   );
 }

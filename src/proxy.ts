@@ -97,6 +97,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/|data/|worklets/|robots.txt|sitemap.xml|api/health).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/|data/|worklets/|workers/|robots.txt|sitemap.xml|api/health).*)",
   ],
 };

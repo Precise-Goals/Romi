@@ -6,6 +6,10 @@ import {
   getAdminStorage,
 } from "@/lib/firebase/admin";
 import { AppError, logError } from "@/lib/errors";
+import {
+  isFirestoreUnavailableError,
+  localUserStore,
+} from "@/lib/store/localStore";
 
 export interface TrustedContactRecord {
   id: string;
@@ -36,6 +40,7 @@ export interface UserProfileRecord {
   designationDetail?: string;
   workplace?: string;
   preferredLanguage?: "en" | "hi" | "mr";
+  homeStation?: string;
   consentGiven?: boolean;
   onboardingStatus?: "in_progress" | "complete";
   createdAt?: string;
@@ -150,136 +155,201 @@ function sanitizeProfile(
   const copy: Record<string, unknown> = { ...raw, uid };
   delete copy.panEncrypted;
   delete copy.pan;
+  if (
+    typeof copy.firstName !== "string" ||
+    copy.firstName.trim().length === 0
+  ) {
+    if (typeof copy.fullName === "string" && copy.fullName.trim().length > 0) {
+      copy.firstName = copy.fullName.trim().split(/\s+/)[0];
+    }
+  }
   return copy as unknown as UserProfileRecord;
 }
 
 export async function getUserProfile(
   uid: string,
 ): Promise<UserProfileRecord | null> {
-  const db = getAdminDb();
-  const snap = await db.collection("users").doc(uid).get();
-  if (!snap.exists) return null;
-  return sanitizeProfile(uid, snap.data() as Record<string, unknown>);
+  try {
+    const db = getAdminDb();
+    const snap = await db.collection("users").doc(uid).get();
+    if (snap.exists) {
+      return sanitizeProfile(uid, snap.data() as Record<string, unknown>);
+    }
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+  }
+  const localUser = localUserStore.getUser(uid);
+  return sanitizeProfile(
+    uid,
+    localUser ? (localUser as unknown as Record<string, unknown>) : undefined,
+  );
 }
 
 export async function listTrustedContacts(
   uid: string,
 ): Promise<TrustedContactRecord[]> {
-  const db = getAdminDb();
-  const snap = await db
-    .collection("users")
-    .doc(uid)
-    .collection("trusted_contacts")
-    .orderBy("createdAt", "desc")
-    .get();
+  try {
+    const db = getAdminDb();
+    const snap = await db
+      .collection("users")
+      .doc(uid)
+      .collection("trusted_contacts")
+      .orderBy("createdAt", "desc")
+      .get();
 
-  return snap.docs.map((doc) => ({
-    id: doc.id,
-    ...(doc.data() as Omit<TrustedContactRecord, "id">),
-  }));
+    return snap.docs.map((doc) => ({
+      id: doc.id,
+      ...(doc.data() as Omit<TrustedContactRecord, "id">),
+    }));
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+    return localUserStore.listTrustedContacts(uid);
+  }
 }
 
 export async function addTrustedContact(
   uid: string,
   contact: { name: string; phone: string; relationship?: string },
 ): Promise<TrustedContactRecord> {
-  const db = getAdminDb();
-  const col = db.collection("users").doc(uid).collection("trusted_contacts");
-  const docRef = col.doc();
-  const record: TrustedContactRecord = {
-    id: docRef.id,
-    name: contact.name.trim(),
-    phone: contact.phone.trim(),
-    ...(contact.relationship
-      ? { relationship: contact.relationship.trim() }
-      : {}),
-    createdAt: new Date().toISOString(),
-  };
-  await docRef.set(record);
-  return record;
+  try {
+    const db = getAdminDb();
+    const col = db.collection("users").doc(uid).collection("trusted_contacts");
+    const docRef = col.doc();
+    const record: TrustedContactRecord = {
+      id: docRef.id,
+      name: contact.name.trim(),
+      phone: contact.phone.trim(),
+      ...(contact.relationship
+        ? { relationship: contact.relationship.trim() }
+        : {}),
+      createdAt: new Date().toISOString(),
+    };
+    await docRef.set(record);
+    return record;
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+    return localUserStore.addTrustedContact(uid, contact);
+  }
 }
 
 export async function removeTrustedContact(
   uid: string,
   contactId: string,
 ): Promise<void> {
-  const db = getAdminDb();
-  const docRef = db
-    .collection("users")
-    .doc(uid)
-    .collection("trusted_contacts")
-    .doc(contactId);
-  const snap = await docRef.get();
-  if (!snap.exists) {
-    throw new AppError("CONTACT_NOT_FOUND", 404, "Trusted contact not found");
+  try {
+    const db = getAdminDb();
+    const docRef = db
+      .collection("users")
+      .doc(uid)
+      .collection("trusted_contacts")
+      .doc(contactId);
+    const snap = await docRef.get();
+    if (!snap.exists) {
+      throw new AppError("CONTACT_NOT_FOUND", 404, "Trusted contact not found");
+    }
+    await docRef.delete();
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+    const removed = localUserStore.removeTrustedContact(uid, contactId);
+    if (!removed) {
+      throw new AppError("CONTACT_NOT_FOUND", 404, "Trusted contact not found");
+    }
   }
-  await docRef.delete();
 }
 
 export async function exportUserData(uid: string): Promise<DpdpExportBundle> {
-  const db = getAdminDb();
+  try {
+    const db = getAdminDb();
 
-  const [
-    profile,
-    trustedContacts,
-    tripsSnap,
-    issuesSnap,
-    sosSnap,
-    crowdSnap,
-    messagesSnap,
-  ] = await Promise.all([
-    getUserProfile(uid),
-    listTrustedContacts(uid),
-    db.collection("trips").where("userId", "==", uid).get(),
-    db.collection("issues").where("userId", "==", uid).get(),
-    db.collection("sos_events").where("userId", "==", uid).get(),
-    db.collection("crowd_reports").where("userId", "==", uid).get(),
-    db.collection("agent_messages").where("userId", "==", uid).get(),
-  ]);
+    const [
+      profile,
+      trustedContacts,
+      tripsSnap,
+      issuesSnap,
+      sosSnap,
+      crowdSnap,
+      messagesSnap,
+    ] = await Promise.all([
+      getUserProfile(uid),
+      listTrustedContacts(uid),
+      db.collection("trips").where("userId", "==", uid).get(),
+      db.collection("issues").where("userId", "==", uid).get(),
+      db.collection("sos_events").where("userId", "==", uid).get(),
+      db.collection("crowd_reports").where("userId", "==", uid).get(),
+      db.collection("agent_messages").where("userId", "==", uid).get(),
+    ]);
 
-  const trips = await Promise.all(
-    tripsSnap.docs.map(async (tripDoc) => {
-      const pointsSnap = await tripDoc.ref
-        .collection("points")
-        .orderBy("ts", "asc")
-        .get();
-      return {
-        id: tripDoc.id,
-        ...tripDoc.data(),
-        points: pointsSnap.docs.map((p) => ({ id: p.id, ...p.data() })),
-      };
-    }),
-  );
+    const trips = await Promise.all(
+      tripsSnap.docs.map(async (tripDoc) => {
+        const pointsSnap = await tripDoc.ref
+          .collection("points")
+          .orderBy("ts", "asc")
+          .get();
+        return {
+          id: tripDoc.id,
+          ...tripDoc.data(),
+          points: pointsSnap.docs.map((p) => ({ id: p.id, ...p.data() })),
+        };
+      }),
+    );
 
-  const issues = issuesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    const issues = issuesSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
-  const sosEvents = sosSnap.docs.map((doc) => {
-    const data = { ...doc.data() } as Record<string, unknown>;
-    delete data.liveTokenHash;
-    return { id: doc.id, ...data };
-  });
+    const sosEvents = sosSnap.docs.map((doc) => {
+      const data = { ...doc.data() } as Record<string, unknown>;
+      delete data.liveTokenHash;
+      return { id: doc.id, ...data };
+    });
 
-  const crowdReports = crowdSnap.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+    const crowdReports = crowdSnap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
 
-  const agentMessages = messagesSnap.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+    const agentMessages = messagesSnap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
 
-  return {
-    exportedAt: new Date().toISOString(),
-    uid,
-    profile,
-    trustedContacts,
-    trips,
-    issues,
-    sosEvents,
-    crowdReports,
-    agentMessages,
-  };
+    return {
+      exportedAt: new Date().toISOString(),
+      uid,
+      profile,
+      trustedContacts,
+      trips,
+      issues,
+      sosEvents,
+      crowdReports,
+      agentMessages,
+    };
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+    const [profile, trustedContacts] = await Promise.all([
+      getUserProfile(uid),
+      listTrustedContacts(uid),
+    ]);
+    return {
+      exportedAt: new Date().toISOString(),
+      uid,
+      profile,
+      trustedContacts,
+      trips: [],
+      issues: [],
+      sosEvents: [],
+      crowdReports: [],
+      agentMessages: [],
+    };
+  }
 }
 
 async function deleteRefsInBatches(
@@ -306,58 +376,66 @@ export async function deleteUserAccountData(uid: string): Promise<{
   uid: string;
   romiIdReleased: string | null;
 }> {
-  const db = getAdminDb();
-  const userRef = db.collection("users").doc(uid);
-  const userSnap = await userRef.get();
-  const romiId =
-    userSnap.exists && typeof userSnap.data()?.romiId === "string"
-      ? (userSnap.data()?.romiId as string)
-      : null;
+  let romiId: string | null = null;
+  try {
+    const db = getAdminDb();
+    const userRef = db.collection("users").doc(uid);
+    const userSnap = await userRef.get();
+    romiId =
+      userSnap.exists && typeof userSnap.data()?.romiId === "string"
+        ? (userSnap.data()?.romiId as string)
+        : null;
 
-  const [
-    privateSnap,
-    contactsSnap,
-    tripsSnap,
-    issuesSnap,
-    sosSnap,
-    crowdSnap,
-    messagesSnap,
-    idempotencySnap,
-  ] = await Promise.all([
-    userRef.collection("private").get(),
-    userRef.collection("trusted_contacts").get(),
-    db.collection("trips").where("userId", "==", uid).get(),
-    db.collection("issues").where("userId", "==", uid).get(),
-    db.collection("sos_events").where("userId", "==", uid).get(),
-    db.collection("crowd_reports").where("userId", "==", uid).get(),
-    db.collection("agent_messages").where("userId", "==", uid).get(),
-    db.collection("idempotency_keys").where("uid", "==", uid).get(),
-  ]);
+    const [
+      privateSnap,
+      contactsSnap,
+      tripsSnap,
+      issuesSnap,
+      sosSnap,
+      crowdSnap,
+      messagesSnap,
+      idempotencySnap,
+    ] = await Promise.all([
+      userRef.collection("private").get(),
+      userRef.collection("trusted_contacts").get(),
+      db.collection("trips").where("userId", "==", uid).get(),
+      db.collection("issues").where("userId", "==", uid).get(),
+      db.collection("sos_events").where("userId", "==", uid).get(),
+      db.collection("crowd_reports").where("userId", "==", uid).get(),
+      db.collection("agent_messages").where("userId", "==", uid).get(),
+      db.collection("idempotency_keys").where("uid", "==", uid).get(),
+    ]);
 
-  const refsToDelete: FirebaseFirestore.DocumentReference[] = [];
+    const refsToDelete: FirebaseFirestore.DocumentReference[] = [];
 
-  for (const doc of privateSnap.docs) refsToDelete.push(doc.ref);
-  for (const doc of contactsSnap.docs) refsToDelete.push(doc.ref);
-  for (const tripDoc of tripsSnap.docs) {
-    const pointsSnap = await tripDoc.ref.collection("points").get();
-    for (const pt of pointsSnap.docs) refsToDelete.push(pt.ref);
-    refsToDelete.push(tripDoc.ref);
+    for (const doc of privateSnap.docs) refsToDelete.push(doc.ref);
+    for (const doc of contactsSnap.docs) refsToDelete.push(doc.ref);
+    for (const tripDoc of tripsSnap.docs) {
+      const pointsSnap = await tripDoc.ref.collection("points").get();
+      for (const pt of pointsSnap.docs) refsToDelete.push(pt.ref);
+      refsToDelete.push(tripDoc.ref);
+    }
+    for (const issueDoc of issuesSnap.docs) {
+      refsToDelete.push(issueDoc.ref);
+      refsToDelete.push(db.collection("public_issues_coarse").doc(issueDoc.id));
+    }
+    for (const doc of sosSnap.docs) refsToDelete.push(doc.ref);
+    for (const doc of crowdSnap.docs) refsToDelete.push(doc.ref);
+    for (const doc of messagesSnap.docs) refsToDelete.push(doc.ref);
+    for (const doc of idempotencySnap.docs) refsToDelete.push(doc.ref);
+
+    if (romiId) {
+      refsToDelete.push(db.collection("romi_ids").doc(romiId));
+    }
+    refsToDelete.push(userRef);
+
+    await deleteRefsInBatches(refsToDelete);
+  } catch (err) {
+    if (!isFirestoreUnavailableError(err)) {
+      throw err;
+    }
+    romiId = localUserStore.deleteUser(uid);
   }
-  for (const issueDoc of issuesSnap.docs) {
-    refsToDelete.push(issueDoc.ref);
-    refsToDelete.push(db.collection("public_issues_coarse").doc(issueDoc.id));
-  }
-  for (const doc of sosSnap.docs) refsToDelete.push(doc.ref);
-  for (const doc of crowdSnap.docs) refsToDelete.push(doc.ref);
-  for (const doc of messagesSnap.docs) refsToDelete.push(doc.ref);
-  for (const doc of idempotencySnap.docs) refsToDelete.push(doc.ref);
-
-  if (romiId) {
-    refsToDelete.push(db.collection("romi_ids").doc(romiId));
-  }
-  refsToDelete.push(userRef);
-
-  await deleteRefsInBatches(refsToDelete);
 
   // Best-effort cleanup of user Storage objects under issues/{uid}/
   try {

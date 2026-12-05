@@ -355,6 +355,24 @@ export async function transcribeSarvamStt(params: {
   }
 }
 
+export function stripMarkdownForSpeech(text: string): string {
+  return text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/~~(.*?)~~/g, "$1")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\d+\.\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/[*_`~#|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function synthesizeSarvamTts(params: {
   text: string;
   language?: SaathiLanguage | null;
@@ -362,6 +380,7 @@ export async function synthesizeSarvamTts(params: {
   const cfg = getSarvamConfig();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SARVAM_TIMEOUT_MS);
+  const cleanText = stripMarkdownForSpeech(params.text).slice(0, 1500);
 
   try {
     const res = await fetch(`${cfg.baseUrl}/text-to-speech`, {
@@ -371,10 +390,10 @@ export async function synthesizeSarvamTts(params: {
         "api-subscription-key": cfg.apiKey,
       },
       body: JSON.stringify({
-        text: params.text.slice(0, 1500),
+        text: cleanText,
         target_language_code: toSarvamLanguageCode(params.language),
         model: cfg.ttsModel,
-        speaker: "anushka",
+        speaker: "priya",
       }),
       signal: controller.signal,
       cache: "no-store",

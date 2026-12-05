@@ -49,7 +49,7 @@ export default function RootLayout({
         >
           {/* Top-right subtle blended orange-pink radial aura */}
           <div
-            className="absolute -top-32 -right-32 h-[550px] w-[550px] rounded-full opacity-[0.14] dark:opacity-[0.08] blur-[130px]"
+            className="absolute -top-32 -right-32 h-[550px] w-[550px] rounded-full opacity-[0.18] dark:opacity-[0.12] blur-[130px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(255, 122, 0, 0.9) 0%, rgba(244, 63, 94, 0.7) 50%, rgba(217, 70, 239, 0) 80%)",
@@ -57,7 +57,7 @@ export default function RootLayout({
           />
           {/* Bottom-left subtle blended blue-orange radial aura */}
           <div
-            className="absolute -bottom-40 -left-32 h-[600px] w-[600px] rounded-full opacity-[0.12] dark:opacity-[0.07] blur-[140px]"
+            className="absolute -bottom-40 -left-32 h-[600px] w-[600px] rounded-full opacity-[0.16] dark:opacity-[0.10] blur-[140px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(14, 165, 233, 0.8) 0%, rgba(251, 146, 60, 0.6) 60%, rgba(255, 255, 255, 0) 85%)",

@@ -249,6 +249,50 @@ function OnboardingFlow() {
         }
 
         const localDraft = await loadOnboardingDraft(user.uid);
+        const guestDraft = await loadOnboardingDraft("romi_guest_session");
+        const effectiveDraft = localDraft ?? guestDraft;
+
+        if (guestDraft) {
+          const migratedDraft: OnboardingDraft = {
+            ...guestDraft,
+            ...(localDraft ?? {}),
+            uid: user.uid,
+            romiId: initData.romiId || guestDraft.romiId,
+            fullName: localDraft?.fullName || guestDraft.fullName,
+            email: localDraft?.email || user.email || guestDraft.email,
+            updatedAt: new Date().toISOString(),
+          };
+          await saveOnboardingDraft(migratedDraft);
+          await clearOnboardingDraft("romi_guest_session");
+
+          // Auto-checkpoint migrated guest fields to the backend
+          try {
+            const token = await user.getIdToken();
+            const checkpointPayload: Record<string, unknown> = {
+              currentPhase: migratedDraft.currentPhase || 2,
+            };
+            if (migratedDraft.fullName) checkpointPayload.fullName = migratedDraft.fullName;
+            if (migratedDraft.email) checkpointPayload.email = migratedDraft.email;
+            if (migratedDraft.phone) checkpointPayload.phone = migratedDraft.phone;
+            if (migratedDraft.dob) checkpointPayload.dob = migratedDraft.dob;
+            if (migratedDraft.permanentAddress?.line1) {
+              checkpointPayload.permanentAddress = migratedDraft.permanentAddress;
+            }
+            if (migratedDraft.workplace) checkpointPayload.workplace = migratedDraft.workplace;
+
+            await fetch("/api/onboarding/checkpoint", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify(checkpointPayload),
+            });
+          } catch (cpErr) {
+            logError("Onboarding:MigrateGuestCheckpoint", cpErr);
+          }
+        }
+
         const resume = initData.resumeData;
 
         setRomiId(initData.romiId);
@@ -256,15 +300,15 @@ function OnboardingFlow() {
         setUpdatedAt(initData.updatedAt);
 
         const mergedFullName =
-          resume?.fullName ?? localDraft?.fullName ?? "";
+          resume?.fullName || effectiveDraft?.fullName || "";
         const mergedEmail =
-          resume?.email ?? user.email ?? localDraft?.email ?? "";
+          resume?.email || user.email || effectiveDraft?.email || "";
         const hasLinkedProvider = user.providerData.some(
           (p) => p.providerId === "password" || p.providerId === "google.com",
         );
         const detectedProvider: AuthProvider | undefined =
           resume?.authProvider ??
-          localDraft?.authProvider ??
+          effectiveDraft?.authProvider ??
           (user.providerData.some((p) => p.providerId === "google.com")
             ? "google"
             : user.providerData.some((p) => p.providerId === "password")
@@ -274,37 +318,37 @@ function OnboardingFlow() {
         setFullName(mergedFullName);
         setEmail(mergedEmail);
         setAuthProvider(detectedProvider);
-        setAuthLinked(Boolean(hasLinkedProvider || localDraft?.authLinked));
-        setPhone(resume?.phone ?? localDraft?.phone ?? "");
+        setAuthLinked(Boolean(hasLinkedProvider || effectiveDraft?.authLinked));
+        setPhone(resume?.phone || effectiveDraft?.phone || "");
         setAddressLine1(
-          resume?.permanentAddress?.line1 ??
-            localDraft?.permanentAddress?.line1 ??
+          resume?.permanentAddress?.line1 ||
+            effectiveDraft?.permanentAddress?.line1 ||
             "",
         );
         setAddressArea(
-          resume?.permanentAddress?.area ??
-            localDraft?.permanentAddress?.area ??
+          resume?.permanentAddress?.area ||
+            effectiveDraft?.permanentAddress?.area ||
             "",
         );
         setAddressCity(
-          resume?.permanentAddress?.city ??
-            localDraft?.permanentAddress?.city ??
+          resume?.permanentAddress?.city ||
+            effectiveDraft?.permanentAddress?.city ||
             "Pune",
         );
         setAddressState(
-          resume?.permanentAddress?.state ??
-            localDraft?.permanentAddress?.state ??
+          resume?.permanentAddress?.state ||
+            effectiveDraft?.permanentAddress?.state ||
             "Maharashtra",
         );
         setAddressPin(
-          resume?.permanentAddress?.pin ??
-            localDraft?.permanentAddress?.pin ??
+          resume?.permanentAddress?.pin ||
+            effectiveDraft?.permanentAddress?.pin ||
             "",
         );
-        setDob(resume?.dob ?? localDraft?.dob ?? "");
+        setDob(resume?.dob || effectiveDraft?.dob || "");
 
         const resumedDesignation =
-          resume?.designation ?? localDraft?.designation?.type;
+          resume?.designation ?? effectiveDraft?.designation?.type;
         if (
           resumedDesignation &&
           (DESIGNATION_OPTIONS as readonly string[]).includes(

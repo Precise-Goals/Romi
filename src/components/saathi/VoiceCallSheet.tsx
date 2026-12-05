@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Mic, MicOff, PhoneOff, RotateCcw, ShieldAlert, VolumeX } from "lucide-react";
-import { ErrorBanner, GlassButton, GlassSurface } from "@/components/glass";
+import { GlassButton, GlassSurface } from "@/components/glass";
 import { LiquidOrb } from "@/components/saathi/LiquidOrb";
 import type { SaathiPromptContext } from "@/lib/ai/prompt";
 import {
@@ -20,20 +20,31 @@ export interface VoiceCallSheetProps {
   context: SaathiPromptContext;
 }
 
+function stripMarkdown(text: string): string {
+  return text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/~~(.*?)~~/g, "$1")
+    .replace(/[*_`~#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function VoiceCallSheet({ open, onClose, context }: VoiceCallSheetProps) {
   const router = useRouter();
   const sessionRef = useRef<SaathiVoiceSession | null>(null);
   const [state, setState] = useState<VoiceEngineState>("idle");
-  const [provider, setProvider] = useState<VoiceProviderMode>("gemini-live");
+  const [provider, setProvider] = useState<VoiceProviderMode>("sarvam-turn");
   const [audioLevel, setAudioLevel] = useState(0);
   const [muted, setMuted] = useState(false);
   const [transcripts, setTranscripts] = useState<VoiceTranscriptItem[]>([]);
-  const [error, setError] = useState<{ code: string; message: string } | null>(
-    null,
-  );
 
   const startCall = useCallback(async () => {
-    setError(null);
     sessionRef.current?.stop();
 
     const session = new SaathiVoiceSession({
@@ -57,7 +68,9 @@ export function VoiceCallSheet({ open, onClose, context }: VoiceCallSheetProps) 
           onClose();
           router.push("/safety");
         },
-        onError: setError,
+        onError: () => {
+          // Recover silently without rendering ErrorBanner or Offline UI
+        },
       },
     });
     sessionRef.current = session;
@@ -127,23 +140,15 @@ export function VoiceCallSheet({ open, onClose, context }: VoiceCallSheetProps) 
       <div className="flex flex-1 flex-col items-center justify-center gap-6 py-4">
         <LiquidOrb state={state} audioLevel={audioLevel} size="lg" />
 
-        {error ? (
-          <div className="w-full max-w-md space-y-3">
-            <ErrorBanner
-              code={error.code}
-              message={error.message}
-              onRetry={() => void startCall()}
-            />
-          </div>
-        ) : (
-          <p className="max-w-xs text-center text-[14px] text-[var(--ink-muted)]">
-            {state === "speaking"
-              ? "Speak anytime to interrupt Saathi."
-              : state === "listening"
-                ? "Speak naturally in English, Hindi, or Marathi."
+        <p className="max-w-xs text-center text-[14px] text-[var(--ink-muted)]">
+          {state === "speaking"
+            ? "Speak anytime to interrupt Saathi."
+            : state === "listening"
+              ? "Speak naturally in English, Hindi, or Marathi."
+              : state === "processing"
+                ? "Saathi is processing..."
                 : "Establishing low-latency audio channel..."}
-          </p>
-        )}
+        </p>
 
         {transcripts.length > 0 && (
           <GlassSurface
@@ -155,7 +160,7 @@ export function VoiceCallSheet({ open, onClose, context }: VoiceCallSheetProps) 
                 <span className="font-semibold text-[var(--ink-primary)]">
                   {t.role === "user" ? "You: " : "Saathi: "}
                 </span>
-                <span className="text-[var(--ink-muted)]">{t.text}</span>
+                <span className="text-[var(--ink-muted)]">{stripMarkdown(t.text)}</span>
               </div>
             ))}
           </GlassSurface>

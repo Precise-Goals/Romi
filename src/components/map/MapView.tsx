@@ -130,9 +130,12 @@ export function MapView({
     if (!container) return;
 
     const styleUrl = process.env.NEXT_PUBLIC_MAP_STYLE_URL?.trim();
+    let didFallbackStyle = false;
+    let hasLoaded = false;
     let map: maplibregl.Map;
 
     try {
+      maplibregl.setWorkerUrl("/workers/maplibre-gl-worker.mjs");
       map = new maplibregl.Map({
         container,
         style: styleUrl || OSM_RASTER_FALLBACK_STYLE,
@@ -285,11 +288,18 @@ export function MapView({
         map.getCanvas().style.cursor = "";
       });
 
+      hasLoaded = true;
+      map.resize();
       setMapReady(true);
     });
 
     map.on("error", (event: maplibregl.ErrorEvent) => {
-      if (!mapReady && event?.error) {
+      if (!hasLoaded && styleUrl && !didFallbackStyle) {
+        didFallbackStyle = true;
+        map.setStyle(OSM_RASTER_FALLBACK_STYLE);
+        return;
+      }
+      if (!hasLoaded && event?.error) {
         setMapError(event.error.message || "Map tile source error.");
       }
     });
@@ -386,7 +396,7 @@ export function MapView({
       <div
         ref={containerRef}
         aria-label="Pune interactive transit and safety map"
-        className="h-full w-full"
+        className="min-h-[420px] h-full w-full"
       />
 
       {!mapReady && !mapError && (

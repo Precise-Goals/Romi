@@ -4,8 +4,8 @@
   --bg-canvas: #ffffff;
   --ink-primary: #000000;
   --ink-muted: #71717a;
-  --glass-surface: rgba(255, 255, 255, 0.8);
-  --glass-elevated: rgba(255, 255, 255, 0.95);
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-elevated: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(0, 0, 0, 0.08);
   --glass-shadow:
     0 12px 36px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -34,8 +34,8 @@
     --bg-canvas: #000000;
     --ink-primary: #ffffff;
     --ink-muted: #a1a1aa;
-    --glass-surface: rgba(18, 18, 18, 0.8);
-    --glass-elevated: rgba(24, 24, 27, 0.85);
+    --glass-surface: rgba(18, 18, 18, 0.65);
+    --glass-elevated: rgba(24, 24, 27, 0.78);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-shadow:
       0 16px 40px -10px rgba(0, 0, 0, 0.7),

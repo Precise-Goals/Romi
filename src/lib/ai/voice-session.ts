@@ -50,9 +50,14 @@ export class SaathiVoiceSession {
   private rafId: number | null = null;
   private muted = false;
   private closed = false;
-  private provider: VoiceProviderMode = "gemini-live";
+  private provider: VoiceProviderMode = "sarvam-turn";
   private lastSpeechAt = 0;
   private isRecordingSpeech = false;
+  private workletNode: AudioWorkletNode | null = null;
+  private silentGain: GainNode | null = null;
+  private preRollBuffers: Int16Array[] = [];
+  private pcmChunks: Int16Array[] = [];
+  private useWorklet = false;
 
   constructor(options: {
     callbacks: VoiceSessionCallbacks;
@@ -103,7 +108,7 @@ export class SaathiVoiceSession {
       return;
     }
 
-    await this.connectPrimaryOrFailover();
+    await this.switchToSarvamTurnMode();
   }
 
   private async connectPrimaryOrFailover(): Promise<void> {
@@ -226,7 +231,7 @@ export class SaathiVoiceSession {
     }
   }
 
-  private switchToSarvamTurnMode(): void {
+  private async switchToSarvamTurnMode(): Promise<void> {
     if (this.closed) return;
     if (this.ws) {
       try {
@@ -239,14 +244,93 @@ export class SaathiVoiceSession {
     this.provider = "sarvam-turn";
     this.callbacks.onProviderChange("sarvam-turn");
     this.callbacks.onStateChange("listening");
-    this.startTurnRecorder();
+    await this.startTurnRecorder();
   }
 
-  private startTurnRecorder(): void {
+  private encodeWav16kMono(chunks: Int16Array[]): Blob {
+    let totalSamples = 0;
+    for (const c of chunks) totalSamples += c.length;
+
+    const sampleRate = 16000;
+    const dataLength = totalSamples * 2;
+    const buffer = new ArrayBuffer(44 + dataLength);
+    const view = new DataView(buffer);
+
+    const writeString = (offset: number, str: string) => {
+      for (let i = 0; i < str.length; i += 1) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeString(0, "RIFF");
+    view.setUint32(4, 36 + dataLength, true);
+    writeString(8, "WAVE");
+    writeString(12, "fmt ");
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true); // PCM format
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true); // Byte rate
+    view.setUint16(32, 2, true); // Block align
+    view.setUint16(34, 16, true); // Bits per sample
+    writeString(36, "data");
+    view.setUint32(40, dataLength, true);
+
+    const pcmOut = new Int16Array(buffer, 44);
+    let offset = 0;
+    for (const c of chunks) {
+      pcmOut.set(c, offset);
+      offset += c.length;
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
+  }
+
+  private async startTurnRecorder(): Promise<void> {
     if (!this.mediaStream || this.closed) return;
+
+    if (this.audioCtx && typeof this.audioCtx.audioWorklet !== "undefined") {
+      try {
+        await this.audioCtx.audioWorklet.addModule("/worklets/pcm-processor.js");
+        if (this.closed || !this.audioCtx || !this.mediaStream) return;
+
+        const source = this.audioCtx.createMediaStreamSource(this.mediaStream);
+        const worklet = new AudioWorkletNode(this.audioCtx, "romi-pcm-processor");
+        const silentGain = this.audioCtx.createGain();
+        silentGain.gain.value = 0;
+
+        worklet.port.onmessage = (event) => {
+          if (this.closed || this.muted) return;
+          const payload = event.data as { pcmBuffer?: ArrayBuffer } | undefined;
+          if (!payload?.pcmBuffer) return;
+          const frame = new Int16Array(payload.pcmBuffer);
+
+          if (this.isRecordingSpeech) {
+            this.pcmChunks.push(frame);
+          } else {
+            this.preRollBuffers.push(frame);
+            if (this.preRollBuffers.length > 12) {
+              this.preRollBuffers.shift();
+            }
+          }
+        };
+
+        source.connect(worklet);
+        worklet.connect(silentGain);
+        silentGain.connect(this.audioCtx.destination);
+
+        this.workletNode = worklet;
+        this.silentGain = silentGain;
+        this.useWorklet = true;
+        return;
+      } catch (err) {
+        console.error("[Romi:VoiceWorklet]", err);
+        this.useWorklet = false;
+      }
+    }
+
     if (this.mediaRecorder && this.mediaRecorder.state !== "inactive") return;
 
-    const mimeType = "audio/webm";
     const recorder = new MediaRecorder(this.mediaStream, {
       mimeType: MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
         ? "audio/webm;codecs=opus"
@@ -261,7 +345,7 @@ export class SaathiVoiceSession {
       const blob = new Blob(this.audioChunks, { type: "audio/webm" });
       this.audioChunks = [];
       if (!this.closed && blob.size > 1500) {
-        void this.sendSarvamTurn(blob);
+        void this.sendSarvamTurn(blob, "voice.webm");
       } else if (!this.closed) {
         this.callbacks.onStateChange("listening");
       }
@@ -269,12 +353,12 @@ export class SaathiVoiceSession {
     this.mediaRecorder = recorder;
   }
 
-  private async sendSarvamTurn(audioBlob: Blob): Promise<void> {
+  private async sendSarvamTurn(audioBlob: Blob, filename = "voice.wav"): Promise<void> {
     this.callbacks.onStateChange("processing");
     try {
       const idToken = await this.getToken();
       const form = new FormData();
-      form.append("audio", audioBlob, "voice.webm");
+      form.append("audio", audioBlob, filename);
       form.append("context", JSON.stringify(this.context));
 
       const res = await fetch("/api/saathi/voice", {
@@ -295,7 +379,17 @@ export class SaathiVoiceSession {
       };
 
       if (!res.ok || !data.ok) {
+        // If it was a non-fatal empty or momentary speech turn, recover gracefully to listening
+        if (res.status === 422 || data.error?.code === "SARVAM_STT_EMPTY") {
+          this.callbacks.onStateChange("listening");
+          return;
+        }
         throw new Error(data.error?.message ?? `Voice turn HTTP ${res.status}`);
+      }
+
+      if ((data as Record<string, unknown>).emptySpeech || (!data.transcript && !data.reply)) {
+        this.callbacks.onStateChange("listening");
+        return;
       }
 
       if (data.transcript) {
@@ -331,8 +425,10 @@ export class SaathiVoiceSession {
       const message =
         err instanceof Error ? err.message : "Voice turn failed across providers";
       console.error("[Romi:VoiceTurn]", JSON.stringify({ code: "VOICE_TURN_FAILED", message }));
-      this.callbacks.onError({ code: "VOICE_TURN_FAILED", message });
-      this.callbacks.onStateChange("error");
+      // Recover silently to listening on transient errors
+      if (!this.closed) {
+        this.callbacks.onStateChange("listening");
+      }
     }
   }
 
@@ -387,22 +483,34 @@ export class SaathiVoiceSession {
           this.stopPlayback();
           this.callbacks.onStateChange("listening");
         }
-        if (
-          this.provider === "sarvam-turn" &&
-          this.mediaRecorder &&
-          this.mediaRecorder.state === "inactive"
-        ) {
-          this.isRecordingSpeech = true;
-          this.mediaRecorder.start();
+        if (this.provider === "sarvam-turn" && !this.isRecordingSpeech) {
+          if (this.useWorklet) {
+            this.isRecordingSpeech = true;
+            this.pcmChunks = [...this.preRollBuffers];
+            this.preRollBuffers = [];
+          } else if (this.mediaRecorder && this.mediaRecorder.state === "inactive") {
+            this.isRecordingSpeech = true;
+            this.mediaRecorder.start();
+          }
         }
       } else if (
         this.provider === "sarvam-turn" &&
         this.isRecordingSpeech &&
-        now - this.lastSpeechAt > 1100 &&
-        this.mediaRecorder?.state === "recording"
+        now - this.lastSpeechAt > 1100
       ) {
         this.isRecordingSpeech = false;
-        this.mediaRecorder.stop();
+        if (this.useWorklet) {
+          const chunks = this.pcmChunks;
+          this.pcmChunks = [];
+          const wavBlob = this.encodeWav16kMono(chunks);
+          if (!this.closed && wavBlob.size > 3200) {
+            void this.sendSarvamTurn(wavBlob, "voice.wav");
+          } else if (!this.closed) {
+            this.callbacks.onStateChange("listening");
+          }
+        } else if (this.mediaRecorder?.state === "recording") {
+          this.mediaRecorder.stop();
+        }
       }
 
       this.rafId = window.requestAnimationFrame(tick);
@@ -425,6 +533,25 @@ export class SaathiVoiceSession {
       window.cancelAnimationFrame(this.rafId);
       this.rafId = null;
     }
+    if (this.workletNode) {
+      try {
+        this.workletNode.port.postMessage({ type: "stop" });
+        this.workletNode.disconnect();
+      } catch {
+        // ignore
+      }
+      this.workletNode = null;
+    }
+    if (this.silentGain) {
+      try {
+        this.silentGain.disconnect();
+      } catch {
+        // ignore
+      }
+      this.silentGain = null;
+    }
+    this.preRollBuffers = [];
+    this.pcmChunks = [];
     if (this.mediaRecorder && this.mediaRecorder.state !== "inactive") {
       try {
         this.mediaRecorder.stop();

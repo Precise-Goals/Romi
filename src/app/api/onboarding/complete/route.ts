@@ -2,7 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { encryptPan, maskPan } from "@/lib/crypto";
 import { AppError, errorResponse, logError } from "@/lib/errors";
 import { getAdminDb, verifyBearerOrSession } from "@/lib/firebase/admin";
-import { localUserStore } from "@/lib/store/localStore";
+import {
+  isFirestoreUnavailableError,
+  localUserStore,
+} from "@/lib/store/localStore";
 import {
   buildSessionCookieHeader,
   signSessionToken,
@@ -142,6 +145,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           }
         }
       } catch (dbErr) {
+        if (!isFirestoreUnavailableError(dbErr)) {
+          throw dbErr;
+        }
         logError("OnboardingCompleteAPI:FirestoreWriteFallback", dbErr);
       }
     }

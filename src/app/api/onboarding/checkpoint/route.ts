@@ -1,7 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { AppError, errorResponse, logError } from "@/lib/errors";
 import { getAdminDb, verifyBearerOrSession } from "@/lib/firebase/admin";
-import { localUserStore } from "@/lib/store/localStore";
+import {
+  isFirestoreUnavailableError,
+  localUserStore,
+} from "@/lib/store/localStore";
 import {
   checkpointPatchSchema,
   classifyAgeCompliance,
@@ -137,12 +140,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
         };
       });
     } catch (dbErr: unknown) {
-      const errMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
-      if (
-        errMsg.includes("PERMISSION_DENIED") ||
-        errMsg.includes("Cloud Firestore API has not been used") ||
-        errMsg.includes("disabled")
-      ) {
+      if (isFirestoreUnavailableError(dbErr)) {
         logError("OnboardingCheckpointAPI:FirestoreDisabledFallback", dbErr);
         const existing = localUserStore.getUser(auth.uid) ?? { uid: auth.uid };
         let resolvedStatus = data.onboardingStatus ?? existing.onboardingStatus ?? "in_progress";

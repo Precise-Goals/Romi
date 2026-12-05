@@ -13,6 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { ErrorBanner, GlassButton, GlassSurface } from "@/components/glass";
+import { FormattedMessage } from "@/components/saathi/FormattedMessage";
 import { LiquidOrb } from "@/components/saathi/LiquidOrb";
 import { VoiceCallSheet } from "@/components/saathi/VoiceCallSheet";
 import type { SaathiLanguage, SaathiPromptContext } from "@/lib/ai/prompt";
@@ -255,9 +256,13 @@ export function ChatPanel() {
               <span>{m.role === "user" ? "You" : "Saathi"}</span>
               {m.provider && <span>{m.provider}</span>}
             </div>
-            <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-neutral-900 dark:text-neutral-100">
-              {m.content}
-            </p>
+            {m.role === "assistant" ? (
+              <FormattedMessage content={m.content} />
+            ) : (
+              <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-neutral-900 dark:text-neutral-100">
+                {m.content}
+              </p>
+            )}
             {m.toolCalls && m.toolCalls.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5 border-t border-neutral-200 dark:border-neutral-800 pt-2.5">
                 {m.toolCalls.map((tc, idx) => (
@@ -281,6 +286,23 @@ export function ChatPanel() {
             )}
           </GlassSurface>
         ))}
+
+        {loading && (
+          <GlassSurface
+            variant="elevated"
+            className="mr-4 rounded-[28px] border-neutral-200 dark:border-neutral-800 p-5"
+            aria-label="Saathi is thinking"
+          >
+            <div className="mb-2.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span>Saathi</span>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500 animate-pulse" />
+            </div>
+            <div className="space-y-2 animate-pulse">
+              <div className="h-3 w-3/4 rounded-full bg-neutral-200 dark:bg-neutral-800" />
+              <div className="h-3 w-1/2 rounded-full bg-neutral-200 dark:bg-neutral-800" />
+            </div>
+          </GlassSurface>
+        )}
       </div>
 
       {error && (

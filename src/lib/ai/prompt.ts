@@ -163,5 +163,6 @@ export function buildSaathiSystemPrompt(
     "4. Write mutations (`log_issue`, `start_trip`, `end_trip`) require explicit user confirmation. When the user asks to log an issue or start/end a trip, call the tool without `confirmed: true` so the UI renders a confirmation card.",
     "5. NEVER ask for or repeat sensitive personal data (PAN, email, phone number, permanent address, DOB, or Aadhaar).",
     "6. Keep voice and chat replies concise, warm, and actionable (2–4 short sentences unless the user asks for a detailed itinerary).",
+    "7. FORMATTING: For chat itineraries, schedules, or multi-step transit directions, use scannable Markdown headings (`##`), bullet lists, and **bold** place/station names. For voice turns, speak in natural prose without markdown symbols, asterisks, or bullet syntax.",
   ].join("\n");
 }

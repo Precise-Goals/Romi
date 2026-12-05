@@ -3,7 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { AppError, errorResponse, logError } from "@/lib/errors";
 import { getAdminDb, verifyBearerOrSession } from "@/lib/firebase/admin";
 import { withIdempotency } from "@/lib/repositories/users";
-import { localUserStore } from "@/lib/store/localStore";
+import {
+  isFirestoreUnavailableError,
+  localUserStore,
+} from "@/lib/store/localStore";
 import { idempotencyKeySchema } from "@/lib/validators/common";
 
 const CROCKFORD_BASE32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -165,13 +168,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         },
       );
     } catch (dbErr: unknown) {
-      const errMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
       // Fallback gracefully when Firestore API is disabled or not yet provisioned in Google Cloud
-      if (
-        errMsg.includes("PERMISSION_DENIED") ||
-        errMsg.includes("Cloud Firestore API has not been used") ||
-        errMsg.includes("disabled")
-      ) {
+      if (isFirestoreUnavailableError(dbErr)) {
         logError("OnboardingInitAPI:FirestoreDisabledFallback", dbErr);
         const existing = localUserStore.getUser(auth.uid);
         const nowIso = new Date().toISOString();

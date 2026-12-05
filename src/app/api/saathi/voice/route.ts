@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isTransientAiError, runGeminiChat } from "@/lib/ai/gemini";
 import {
   detectEmergencyKeyword,
   sanitizePromptContext,
@@ -52,11 +51,32 @@ export async function POST(req: NextRequest) {
     }
     const context = sanitizePromptContext(rawContext);
 
-    const stt = await transcribeSarvamStt({
-      audioBlob: audio,
-      filename: "voice.webm",
-      language: context.preferredLanguage,
-    });
+    let stt;
+    try {
+      stt = await transcribeSarvamStt({
+        audioBlob: audio,
+        filename: "voice.webm",
+        language: context.preferredLanguage,
+      });
+    } catch (sttErr) {
+      // If user speech was inaudible, silent, or background noise, return graceful empty turn rather than 422/error
+      if (
+        sttErr instanceof AppError &&
+        sttErr.code === "SARVAM_STT_EMPTY"
+      ) {
+        return NextResponse.json(
+          {
+            ok: true,
+            transcript: "",
+            languageCode: context.preferredLanguage ?? "en-IN",
+            reply: "",
+            emptySpeech: true,
+          },
+          { status: 200, headers: { "Cache-Control": "no-store" } },
+        );
+      }
+      throw sttErr;
+    }
 
     const sosMatch = detectEmergencyKeyword(stt.transcript);
     if (sosMatch) {
@@ -75,24 +95,20 @@ export async function POST(req: NextRequest) {
     }
 
     const messages = [{ role: "user" as const, content: stt.transcript }];
-    let chatResult;
-    try {
-      chatResult = await runGeminiChat({ messages, context, uid });
-    } catch (geminiErr) {
-      if (!isTransientAiError(geminiErr)) {
-        throw geminiErr;
-      }
-      logError("SaathiVoiceAPI:Failover", geminiErr, {
-        requestId,
-        reason: "Gemini unavailable during voice turn, using Sarvam chat",
-      });
-      chatResult = await runSarvamChat({ messages, context, uid });
-    }
+    const chatResult = await runSarvamChat({ messages, context, uid });
 
-    const tts = await synthesizeSarvamTts({
-      text: chatResult.reply,
-      language: context.preferredLanguage,
-    });
+    let audioBase64: string | undefined;
+    let mimeType: string | undefined;
+    try {
+      const tts = await synthesizeSarvamTts({
+        text: chatResult.reply,
+        language: context.preferredLanguage,
+      });
+      audioBase64 = tts.audioBase64;
+      mimeType = tts.mimeType;
+    } catch (ttsErr) {
+      logError("SaathiVoiceAPI:TTS", ttsErr, { requestId });
+    }
 
     return NextResponse.json(
       {
@@ -100,8 +116,7 @@ export async function POST(req: NextRequest) {
         transcript: stt.transcript,
         languageCode: stt.languageCode,
         ...chatResult,
-        audioBase64: tts.audioBase64,
-        mimeType: tts.mimeType,
+        ...(audioBase64 ? { audioBase64, mimeType } : {}),
       },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );

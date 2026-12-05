@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PhoneCall, ShieldAlert, X } from "lucide-react";
-import { ErrorBanner, GlassButton, GlassSurface } from "@/components/glass";
+import { ErrorBanner } from "@/components/glass";
 import { getFirebaseAuth } from "@/lib/firebase/client";
 
 interface ActiveSosResult {
@@ -141,34 +141,38 @@ export function SosButton({ trustedPhones = [] }: { trustedPhones?: string[] }) 
       : null;
 
   return (
-    <GlassSurface variant="elevated" className="space-y-4 border-[var(--danger)]/35 p-5">
+    <div className="space-y-4 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm backdrop-blur-md">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
+          <h2 className="text-[18px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
             Emergency SOS
           </h2>
-          <p className="text-[13px] text-[var(--ink-muted)]">
-            Hold for 2 seconds to start 5-second alert countdown
+          <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+            Hold for 2 seconds to initiate 5-second countdown
           </p>
         </div>
         <a
           href="tel:112"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--danger)] px-4 text-[13px] font-bold text-white"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-black dark:border-white bg-black dark:bg-white px-4 text-[13px] font-bold text-white dark:text-black shadow-sm transition active:scale-95"
         >
-          <PhoneCall className="h-4 w-4" />
+          <PhoneCall className="h-4 w-4" strokeWidth={2} />
           Call 112
         </a>
       </div>
 
       {countdown !== null ? (
-        <div className="flex items-center justify-between rounded-[var(--radius-card)] bg-[var(--danger)]/15 p-4">
-          <span className="text-[16px] font-bold text-[var(--danger)] tabular-nums">
-            Sending SOS in {countdown}s...
+        <div className="flex items-center justify-between rounded-[28px] border-2 border-black dark:border-white bg-neutral-100 dark:bg-neutral-800 p-5">
+          <span className="text-[16px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
+            Sending SOS alert in {countdown}s...
           </span>
-          <GlassButton variant="ghost" onClick={cancelCountdown}>
-            <X className="h-4 w-4" />
+          <button
+            type="button"
+            onClick={cancelCountdown}
+            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 shadow-sm"
+          >
+            <X className="h-4 w-4" strokeWidth={2} />
             Cancel
-          </GlassButton>
+          </button>
         </div>
       ) : (
         <button
@@ -178,31 +182,35 @@ export function SosButton({ trustedPhones = [] }: { trustedPhones?: string[] }) 
           onPointerLeave={cancelHold}
           onPointerCancel={cancelHold}
           disabled={sending}
-          className={`flex min-h-[72px] w-full items-center justify-center gap-2 rounded-[var(--radius-card)] font-bold text-white transition active:scale-[0.98] ${
-            holding ? "bg-[#b71c1c]" : "bg-[var(--danger)]"
+          className={`flex min-h-[80px] w-full items-center justify-center gap-3 rounded-[28px] border-2 border-black dark:border-white text-[16px] font-bold tracking-wide transition-all active:scale-[0.98] ${
+            holding
+              ? "bg-neutral-800 text-white dark:bg-neutral-200 dark:text-black"
+              : "bg-black text-white dark:bg-white dark:text-black shadow-md hover:opacity-95"
           }`}
         >
-          <ShieldAlert className="h-6 w-6" />
-          {sending
-            ? "Activating live SOS..."
-            : holding
-              ? "Keep holding..."
-              : "Hold 2s for SOS"}
+          <ShieldAlert className="h-6 w-6" strokeWidth={2} />
+          <span>
+            {sending
+              ? "Activating live SOS token..."
+              : holding
+                ? "Keep holding..."
+                : "Hold 2s for Instant SOS"}
+          </span>
         </button>
       )}
 
       {error && <ErrorBanner code={error.code} message={error.message} />}
 
       {activeSos && (
-        <div className="space-y-2 rounded-[var(--radius-control)] border border-[var(--danger)]/30 bg-[var(--glass-surface)] p-3.5 text-[13px]">
-          <p className="font-semibold text-[var(--ink-primary)]">
-            SOS active — share live link or dial emergency services:
+        <div className="space-y-3 rounded-[24px] border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 p-4 text-[13px]">
+          <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+            Live SOS Broadcast Active — share live tracking or notify services:
           </p>
           <div className="flex flex-wrap gap-2">
             {activeSos.liveUrl && (
               <Link
                 href={activeSos.liveUrl}
-                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] bg-[var(--saffron)] px-3.5 font-semibold text-[#11101C]"
+                className="inline-flex min-h-[44px] items-center rounded-[20px] bg-black dark:bg-white px-4 font-semibold text-white dark:text-black shadow-sm"
               >
                 Open Live Tracker
               </Link>
@@ -210,7 +218,7 @@ export function SosButton({ trustedPhones = [] }: { trustedPhones?: string[] }) 
             {smsHref && (
               <a
                 href={smsHref}
-                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-[var(--glass-border)] px-3.5 font-semibold text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] items-center rounded-[20px] border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 px-4 font-semibold text-neutral-900 dark:text-neutral-100"
               >
                 SMS Trusted Contacts
               </a>
@@ -219,26 +227,26 @@ export function SosButton({ trustedPhones = [] }: { trustedPhones?: string[] }) 
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-2 pt-1 text-center text-[12px] font-semibold">
+      <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-[12px] font-semibold">
         <a
           href="tel:100"
-          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+          className="flex min-h-[46px] items-center justify-center rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
         >
           Police 100
         </a>
         <a
           href="tel:108"
-          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+          className="flex min-h-[46px] items-center justify-center rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
         >
           Ambulance 108
         </a>
         <a
           href="tel:1091"
-          className="flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] text-[var(--ink-primary)]"
+          className="flex min-h-[46px] items-center justify-center rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
         >
           Women 1091
         </a>
       </div>
-    </GlassSurface>
+    </div>
   );
 }

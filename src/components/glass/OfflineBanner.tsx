@@ -44,12 +44,12 @@ export function OfflineBanner({
     <div
       role="status"
       aria-live="polite"
-      className={`liquid-glass-elevated flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border-[var(--saffron)]/45 px-4 py-3 text-[var(--ink-primary)] ${className}`.trim()}
+      className={`liquid-glass-elevated flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-neutral-900/15 dark:border-white/15 px-4 py-3 text-[var(--ink-primary)] ${className}`.trim()}
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <span
           aria-hidden="true"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-[var(--saffron)]/20 text-[#9A3412] dark:text-[#FED7AA]"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-black/5 dark:bg-white/10 text-[var(--ink-primary)]"
         >
           <WifiOff className="h-4 w-4" strokeWidth={1.75} />
         </span>

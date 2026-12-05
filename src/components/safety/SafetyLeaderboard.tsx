@@ -29,18 +29,18 @@ export function SafetyLeaderboard() {
   }).sort((a, b) => b.score - a.score);
 
   return (
-    <GlassSurface variant="elevated" className="space-y-3 p-5">
+    <div className="space-y-4 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm backdrop-blur-md">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[var(--ok)]" />
-          <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
+          <ShieldCheck className="h-5 w-5 text-neutral-900 dark:text-neutral-100" strokeWidth={2} />
+          <h2 className="text-[18px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
             Station Safety Index
           </h2>
         </div>
         <button
           type="button"
           onClick={() => setShowFormula((v) => !v)}
-          className="inline-flex min-h-[44px] items-center gap-1 text-[12px] font-semibold text-[var(--ink-muted)]"
+          className="inline-flex min-h-[44px] items-center gap-1 text-[12px] font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"
         >
           Formula
           <ChevronDown
@@ -50,7 +50,7 @@ export function SafetyLeaderboard() {
       </div>
 
       {showFormula && (
-        <p className="rounded-[var(--radius-control)] bg-[var(--glass-surface)] p-3 text-[12px] text-[var(--ink-muted)]">
+        <p className="rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800/60 p-3.5 text-[12px] text-neutral-600 dark:text-neutral-300">
           Heuristic baseline (0–100): starts at 100, subtracts weighted 90-day
           issues, high-crowd (&gt;85) penalty, and late-night distance penalty
           (22:00–05:00 if police &gt;800m), and adds proximity bonuses for police
@@ -59,26 +59,26 @@ export function SafetyLeaderboard() {
         </p>
       )}
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {rows.map((row) => (
           <div
             key={row.id}
-            className="flex items-center justify-between rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-2.5"
+            className="flex items-center justify-between rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/40 px-4 py-3"
           >
             <div>
-              <p className="text-[14px] font-semibold text-[var(--ink-primary)]">
+              <p className="text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">
                 {row.name}
               </p>
-              <p className="text-[11px] text-[var(--ink-muted)]">
+              <p className="text-[12px] text-neutral-500">
                 Police ~{row.policeM}m · Hospital ~{row.hospitalM}m
               </p>
             </div>
-            <span className="rounded-full bg-[var(--ok)]/15 px-3 py-1 text-[13px] font-bold text-[var(--ok)] tabular-nums">
+            <span className="rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3.5 py-1 text-[13px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums shadow-sm">
               {row.score}/100
             </span>
           </div>
         ))}
       </div>
-    </GlassSurface>
+    </div>
   );
 }

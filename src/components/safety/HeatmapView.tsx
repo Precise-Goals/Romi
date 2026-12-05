@@ -64,12 +64,12 @@ export function HeatmapView({ refreshKey = 0 }: { refreshKey?: number }) {
   }, [loadIssues, refreshKey]);
 
   return (
-    <GlassSurface variant="elevated" className="space-y-3 p-5">
+    <div className="space-y-4 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm backdrop-blur-md">
       <div>
-        <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
+        <h2 className="text-[18px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           Recent Pune Issue Heatmap (~200m Coarse)
         </h2>
-        <p className="text-[12px] text-[var(--ink-muted)]">
+        <p className="text-[12px] text-neutral-500 dark:text-neutral-400">
           Anonymized community safety reports across Pune stations
         </p>
       </div>
@@ -91,26 +91,26 @@ export function HeatmapView({ refreshKey = 0 }: { refreshKey?: number }) {
           {issues.slice(0, 8).map((item) => (
             <li
               key={item.id}
-              className="flex items-center justify-between rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-2.5 text-[13px]"
+              className="flex items-center justify-between rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/50 px-4 py-3 text-[13px]"
             >
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-[var(--saffron)]" />
-                <span className="font-semibold text-[var(--ink-primary)] capitalize">
+              <div className="flex items-center gap-2.5">
+                <AlertTriangle className="h-4 w-4 text-neutral-700 dark:text-neutral-300" strokeWidth={2} />
+                <span className="font-semibold text-neutral-900 dark:text-neutral-100 capitalize">
                   {item.category}
                 </span>
                 {item.stationId && (
-                  <span className="text-[12px] text-[var(--ink-muted)]">
+                  <span className="text-[12px] text-neutral-500">
                     · {item.stationId}
                   </span>
                 )}
               </div>
-              <span className="text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
+              <span className="text-[12px] font-semibold text-neutral-600 dark:text-neutral-400 tabular-nums">
                 Severity {item.severity}
               </span>
             </li>
           ))}
         </ul>
       )}
-    </GlassSurface>
+    </div>
   );
 }

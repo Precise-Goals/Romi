@@ -3,13 +3,14 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 
-export type GlassButtonVariant = "primary" | "ghost" | "danger" | "indigo";
+export type GlassButtonVariant =
+  "primary" | "secondary" | "ghost" | "danger" | "indigo";
 export type GlassButtonSize = "md" | "lg" | "icon";
 
 export interface GlassButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: GlassButtonVariant;
   size?: GlassButtonSize;
-  rounded?: "control" | "pill";
+  rounded?: "control" | "pill" | "card";
   loading?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
@@ -17,13 +18,15 @@ export interface GlassButtonProps extends ButtonHTMLAttributes<HTMLButtonElement
 
 const VARIANT_CLASSES: Record<GlassButtonVariant, string> = {
   primary:
-    "bg-[var(--saffron)] text-[#11101C] font-semibold border border-black/10 shadow-[0_8px_22px_-6px_rgba(255,122,0,0.48)] hover:brightness-105",
+    "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 font-semibold border border-black/10 dark:border-white/10 shadow-sm",
+  secondary:
+    "liquid-glass text-[var(--ink-primary)] hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-medium shadow-xs",
   ghost:
-    "liquid-glass text-[var(--ink-primary)] font-medium hover:bg-[var(--glass-elevated)]",
+    "liquid-glass text-[var(--ink-primary)] font-medium hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800",
   danger:
-    "bg-[#C62828] text-white font-semibold border border-black/10 shadow-[0_8px_22px_-6px_rgba(198,40,40,0.45)] hover:bg-[#B71C1C]",
+    "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-black dark:hover:bg-neutral-200 font-semibold border border-neutral-800 dark:border-neutral-200 shadow-sm",
   indigo:
-    "bg-[var(--indigo)] text-[#F4F4FA] font-semibold border border-white/15 shadow-[0_8px_22px_-6px_rgba(27,20,100,0.45)] hover:brightness-110",
+    "bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-black dark:hover:bg-neutral-200 font-semibold border border-neutral-800 dark:border-neutral-200 shadow-sm",
 };
 
 const SIZE_CLASSES: Record<GlassButtonSize, string> = {
@@ -49,14 +52,16 @@ export function GlassButton({
   const radiusClass =
     rounded === "pill"
       ? "rounded-[var(--radius-pill)]"
-      : "rounded-[var(--radius-control)]";
+      : rounded === "card"
+        ? "rounded-[var(--radius-card)]"
+        : "rounded-[var(--radius-control)]";
 
   return (
     <button
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-2 select-none ${radiusClass} ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} transition-[transform,opacity,filter,background-color,border-color] duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 ${className}`.trim()}
+      className={`inline-flex items-center justify-center gap-2 select-none ${radiusClass} ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} transition-[transform,opacity,filter,background-color,border-color] duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 ${className}`.trim()}
       {...rest}
     >
       {loading ? (

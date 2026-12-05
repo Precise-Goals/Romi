@@ -2,7 +2,16 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, Phone, Send, Sparkles, Wrench } from "lucide-react";
+import {
+  Compass,
+  MapPin,
+  Phone,
+  Send,
+  ShieldAlert,
+  Sparkles,
+  TrainFront,
+  Wrench,
+} from "lucide-react";
 import { ErrorBanner, GlassButton, GlassSurface } from "@/components/glass";
 import { LiquidOrb } from "@/components/saathi/LiquidOrb";
 import { VoiceCallSheet } from "@/components/saathi/VoiceCallSheet";
@@ -20,10 +29,25 @@ interface ChatMessageItem {
   }>;
 }
 
-const SUGGESTIONS = [
-  "Plan 5 hours of history and misal from Pune Junction",
-  "Nearest hospital and police station near Deccan",
-  "How crowded is Swargate Metro right now?",
+const BENTO_SUGGESTIONS = [
+  {
+    title: "Heritage & Food",
+    subtitle: "Cultural itinerary planner",
+    prompt: "Plan 5 hours of history and misal from Pune Junction",
+    icon: Compass,
+  },
+  {
+    title: "Emergency Lookup",
+    subtitle: "24x7 verified Pune services",
+    prompt: "Nearest hospital and police station near Deccan",
+    icon: ShieldAlert,
+  },
+  {
+    title: "Transit Intel",
+    subtitle: "Real-time station crowd level",
+    prompt: "How crowded is Swargate Metro right now?",
+    icon: TrainFront,
+  },
 ];
 
 export function ChatPanel() {
@@ -131,16 +155,25 @@ export function ChatPanel() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 pb-28">
-      <GlassSurface variant="elevated" className="flex items-center justify-between gap-3 p-4">
-        <div className="flex items-center gap-3">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 pb-28 animate-romi-fade-up">
+      {/* Bento Companion Header */}
+      <GlassSurface
+        variant="elevated"
+        className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-3 p-5"
+      >
+        <div className="flex items-center gap-3.5">
           <LiquidOrb state={loading ? "processing" : "idle"} size="sm" />
           <div>
-            <h1 className="text-[18px] font-bold tracking-[-0.01em] text-[var(--ink-primary)]">
-              Saathi Guide
-            </h1>
-            <p className="text-[12px] text-[var(--ink-muted)]">
-              Grounded Pune transit, places & emergency companion
+            <div className="flex items-center gap-2">
+              <h1 className="text-[18px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Saathi Guide
+              </h1>
+              <span className="inline-flex items-center rounded-full bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
+                AI Companion
+              </span>
+            </div>
+            <p className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400">
+              Grounded Pune transit, places &amp; emergency intelligence
             </p>
           </div>
         </div>
@@ -150,7 +183,7 @@ export function ChatPanel() {
             aria-label="Language"
             value={language}
             onChange={(e) => setLanguage(e.target.value as SaathiLanguage)}
-            className="min-h-[44px] rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-2.5 text-[12px] font-semibold text-[var(--ink-primary)]"
+            className="min-h-[44px] rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-3 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100"
           >
             <option value="en">EN</option>
             <option value="hi">HI</option>
@@ -160,7 +193,7 @@ export function ChatPanel() {
           <GlassButton
             variant="primary"
             onClick={() => setVoiceOpen(true)}
-            className="min-h-[44px] gap-1.5"
+            className="min-h-[44px] gap-2 rounded-2xl"
           >
             <Phone className="h-4 w-4" strokeWidth={1.75} />
             Call
@@ -168,46 +201,69 @@ export function ChatPanel() {
         </div>
       </GlassSurface>
 
+      {/* Suggestion Prompts in Bento Grid */}
       {messages.length === 0 && (
-        <div className="flex flex-wrap gap-2">
-          {SUGGESTIONS.map((prompt) => (
-            <button
-              key={prompt}
-              type="button"
-              onClick={() => void sendMessage(prompt)}
-              className="min-h-[44px] rounded-full border border-[var(--glass-border)] bg-[var(--glass-surface)] px-4 py-2 text-left text-[13px] font-medium text-[var(--ink-primary)] backdrop-blur-xl transition active:scale-[0.98]"
-            >
-              <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-[var(--saffron)]" />
-              {prompt}
-            </button>
-          ))}
-        </div>
+        <section className="space-y-2.5">
+          <p className="text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 px-1">
+            Suggested Prompts
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {BENTO_SUGGESTIONS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => void sendMessage(item.prompt)}
+                  className="group relative flex flex-col justify-between rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 p-4 text-left transition-all duration-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:shadow-md active:scale-[0.98]"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 mb-3 group-hover:scale-105 transition-transform">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <h3 className="text-[14px] font-bold text-neutral-900 dark:text-neutral-100">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 line-clamp-2">
+                      {item.prompt}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors">
+                    <span>Ask</span>
+                    <Sparkles className="h-3 w-3" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       )}
 
-      <div className="space-y-3">
+      {/* Messages */}
+      <div className="space-y-3.5">
         {messages.map((m) => (
           <GlassSurface
             key={m.id}
             variant={m.role === "user" ? "surface" : "elevated"}
-            className={`p-4 ${
+            className={`rounded-[28px] p-5 ${
               m.role === "user"
-                ? "ml-8 border-[var(--saffron)]/30"
-                : "mr-4"
+                ? "ml-8 border-neutral-300 dark:border-neutral-700 bg-neutral-100/90 dark:bg-neutral-800/80"
+                : "mr-4 border-neutral-200 dark:border-neutral-800"
             }`}
           >
-            <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-[var(--ink-muted)] uppercase">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               <span>{m.role === "user" ? "You" : "Saathi"}</span>
               {m.provider && <span>{m.provider}</span>}
             </div>
-            <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--ink-primary)]">
+            <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-neutral-900 dark:text-neutral-100">
               {m.content}
             </p>
             {m.toolCalls && m.toolCalls.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--glass-border)] pt-2">
+              <div className="mt-3 flex flex-wrap gap-1.5 border-t border-neutral-200 dark:border-neutral-800 pt-2.5">
                 {m.toolCalls.map((tc, idx) => (
                   <span
                     key={`${tc.name}-${idx}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-[var(--glass-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)]"
+                    className="inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-1 text-[11px] font-medium text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700"
                   >
                     <Wrench className="h-3 w-3" />
                     {tc.name}
@@ -216,7 +272,7 @@ export function ChatPanel() {
                 <button
                   type="button"
                   onClick={() => router.push("/explore")}
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-[var(--saffron)]/20 px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)]"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-black text-white dark:bg-white dark:text-black px-3 py-1 text-[11px] font-semibold transition hover:opacity-90"
                 >
                   <MapPin className="h-3 w-3" />
                   Show on map
@@ -240,6 +296,7 @@ export function ChatPanel() {
         />
       )}
 
+      {/* Input bar */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -252,13 +309,13 @@ export function ChatPanel() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about Pune Metro, places, or safety..."
-          className="min-h-[48px] flex-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-4 text-[15px] text-[var(--ink-primary)] backdrop-blur-2xl placeholder:text-[var(--ink-muted)]"
+          className="min-h-[50px] flex-1 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 px-5 text-[15px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 shadow-sm"
         />
         <GlassButton
           type="submit"
           variant="primary"
           disabled={loading || !input.trim()}
-          className="min-h-[48px] min-w-[48px] px-4"
+          className="min-h-[50px] min-w-[50px] rounded-[28px] px-4"
           aria-label="Send message"
         >
           <Send className="h-4 w-4" />

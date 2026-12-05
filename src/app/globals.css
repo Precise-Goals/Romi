@@ -1,29 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f5f4f8;
-  --ink-primary: #11101c;
-  --ink-muted: #52506a;
-  --glass-surface: rgba(255, 255, 255, 0.62);
-  --glass-elevated: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.55);
+  --bg-canvas: #ffffff;
+  --ink-primary: #000000;
+  --ink-muted: #71717a;
+  --glass-surface: rgba(255, 255, 255, 0.8);
+  --glass-elevated: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(0, 0, 0, 0.08);
   --glass-shadow:
-    0 12px 36px -8px rgba(17, 16, 28, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  --noise-opacity: 0.032;
+    0 12px 36px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --noise-opacity: 0.02;
 
-  /* Brand & Pune Transit Accents */
-  --saffron: #ff7a00;
-  --indigo: #1b1464;
-  --metro-purple: #7b2cbf;
-  --metro-aqua: #00a8cc;
-  --danger: #e53935;
-  --ok: #16a34a;
+  /* Brand & Pune Transit Accents (Monochrome) */
+  --saffron: #000000;
+  --indigo: #18181b;
+  --metro-purple: #18181b;
+  --metro-aqua: #3f3f46;
+  --danger: #18181b;
+  --ok: #000000;
 
   /* Concentric Radii Rule (outer = inner + padding) */
-  --radius-sheet: 28px;
-  --radius-card: 22px;
-  --radius-control: 14px;
+  --radius-sheet: 32px;
+  --radius-card: 28px;
+  --radius-control: 16px;
   --radius-pill: 9999px;
 
   /* Crisp deceleration curve */
@@ -32,15 +31,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-canvas: #0a0914;
-    --ink-primary: #f4f4fa;
-    --ink-muted: #a4a2ba;
-    --glass-surface: rgba(22, 20, 38, 0.58);
-    --glass-elevated: rgba(30, 27, 50, 0.76);
-    --glass-border: rgba(255, 255, 255, 0.16);
+    --bg-canvas: #000000;
+    --ink-primary: #ffffff;
+    --ink-muted: #a1a1aa;
+    --glass-surface: rgba(18, 18, 18, 0.8);
+    --glass-elevated: rgba(24, 24, 27, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.12);
     --glass-shadow:
-      0 16px 40px -10px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      0 16px 40px -10px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --saffron: #ffffff;
+    --indigo: #ffffff;
+    --metro-purple: #27272a;
+    --metro-aqua: #52525b;
+    --danger: #000000;
+    --ok: #ffffff;
   }
 }
 
@@ -128,10 +134,21 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
+@keyframes romiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes romi-fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -150,7 +167,11 @@ body {
 }
 
 .animate-romi-fade-up {
-  animation: romi-fade-up 420ms var(--ease-decel) both;
+  animation: romiFadeUp 420ms var(--ease-decel) both;
+}
+
+.animate-fade-up {
+  animation: romiFadeUp 420ms var(--ease-decel) both;
 }
 
 .animate-romi-skeleton {
@@ -159,6 +180,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-romi-fade-up,
+  .animate-fade-up,
   .animate-romi-skeleton,
   [data-motion="marquee"],
   [data-motion="orb-pulse"] {

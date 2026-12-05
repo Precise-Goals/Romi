@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  createUserWithEmailAndPassword,
   deleteUser,
   EmailAuthProvider,
   GoogleAuthProvider,
@@ -121,22 +122,45 @@ export function AuthUpgradeCard({
 
     const auth = getFirebaseAuth();
     const currentUser = auth.currentUser;
-    if (!currentUser) {
-      setErrorState({
-        code: "AUTH_NOT_READY",
-        message: "Anonymous session is still initializing. Please retry.",
-      });
-      return;
-    }
-
     const normalizedEmail = parsedEmail.data;
-    const credential = EmailAuthProvider.credential(normalizedEmail, password);
 
     setLinkingMode("email");
     try {
-      await linkWithCredential(currentUser, credential);
-      onEmailChange(normalizedEmail);
-      onLinked({ email: normalizedEmail, authProvider: "email" });
+      if (currentUser) {
+        const credential = EmailAuthProvider.credential(normalizedEmail, password);
+        await linkWithCredential(currentUser, credential);
+        onEmailChange(normalizedEmail);
+        onLinked({ email: normalizedEmail, authProvider: "email" });
+      } else {
+        // Direct sign up or sign in when anonymous session is not active
+        try {
+          const userCred = await createUserWithEmailAndPassword(
+            auth,
+            normalizedEmail,
+            password,
+          );
+          onEmailChange(normalizedEmail);
+          onLinked({ email: normalizedEmail, authProvider: "email" });
+          await onExistingAccountResumed(userCred.user);
+        } catch (createErr) {
+          const createCode = getFirebaseErrorCode(createErr);
+          if (
+            createCode === "auth/email-already-in-use" ||
+            createCode === "auth/credential-already-in-use"
+          ) {
+            const loginCred = await signInWithEmailAndPassword(
+              auth,
+              normalizedEmail,
+              password,
+            );
+            onEmailChange(normalizedEmail);
+            onLinked({ email: normalizedEmail, authProvider: "email" });
+            await onExistingAccountResumed(loginCred.user);
+          } else {
+            throw createErr;
+          }
+        }
+      }
     } catch (err) {
       const code = getFirebaseErrorCode(err);
       logError("AuthUpgrade:EmailLink", err, { code });
@@ -145,12 +169,13 @@ export function AuthUpgradeCard({
         code === "auth/credential-already-in-use" ||
         code === "auth/email-already-in-use"
       ) {
+        const credential = EmailAuthProvider.credential(normalizedEmail, password);
         setRecovery({
           email: normalizedEmail,
           provider: "email",
           password,
           credential,
-          anonymousUser: currentUser,
+          anonymousUser: currentUser!,
         });
       } else {
         setErrorState({
@@ -167,19 +192,26 @@ export function AuthUpgradeCard({
     setErrorState(null);
     const auth = getFirebaseAuth();
     const currentUser = auth.currentUser;
-    if (!currentUser) {
-      setErrorState({
-        code: "AUTH_NOT_READY",
-        message: "Anonymous session is still initializing. Please retry.",
-      });
-      return;
-    }
 
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
     setLinkingMode("google");
     try {
+      if (!currentUser) {
+        const cred = await signInWithPopup(auth, provider);
+        const linkedEmail = cred.user.email ?? email;
+        if (linkedEmail) {
+          onEmailChange(linkedEmail);
+        }
+        onLinked({
+          email: linkedEmail,
+          authProvider: "google",
+        });
+        await onExistingAccountResumed(cred.user);
+        return;
+      }
+
       if (isIosStandalonePwa()) {
         await linkWithRedirect(currentUser, provider);
         return;
@@ -203,7 +235,11 @@ export function AuthUpgradeCard({
         code === "auth/operation-not-supported-in-this-environment"
       ) {
         try {
-          await linkWithRedirect(currentUser, provider);
+          if (currentUser) {
+            await linkWithRedirect(currentUser, provider);
+          } else {
+            await signInWithRedirect(auth, provider);
+          }
           return;
         } catch (redirectErr) {
           logError("AuthUpgrade:GoogleRedirect", redirectErr);
@@ -219,12 +255,14 @@ export function AuthUpgradeCard({
         const pendingCred = GoogleAuthProvider.credentialFromError(
           err as Parameters<typeof GoogleAuthProvider.credentialFromError>[0],
         );
-        setRecovery({
-          email: email || "your Google account",
-          provider: "google",
-          credential: pendingCred ?? undefined,
-          anonymousUser: currentUser,
-        });
+        if (currentUser) {
+          setRecovery({
+            email: email || "your Google account",
+            provider: "google",
+            credential: pendingCred ?? undefined,
+            anonymousUser: currentUser,
+          });
+        }
         return;
       }
 

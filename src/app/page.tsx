@@ -4,10 +4,17 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { ArrowRight, Compass, ShieldCheck, TrainFront } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Mic,
+  ShieldCheck,
+  TrainFront,
+} from "lucide-react";
 import {
   ErrorBanner,
   GlassButton,
+  GlassChip,
   GlassSkeleton,
   GlassSurface,
   OfflineBanner,
@@ -108,7 +115,7 @@ function BootEntryContent() {
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-[var(--saffron)] text-[#11101C]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-black text-white dark:bg-white dark:text-black shadow-xs"
             >
               <TrainFront className="h-5 w-5" strokeWidth={1.75} />
             </span>
@@ -126,20 +133,20 @@ function BootEntryContent() {
             aria-label="Pune Metro Lines"
             className="flex items-center gap-1.5"
           >
-            <span className="inline-flex items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--metro-purple)]/15 px-2.5 py-1 text-[11px] font-semibold text-[#5B1896] dark:text-[#E9D5FF]">
+            <GlassChip variant="default" size="sm">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[var(--metro-purple)]"
+                className="h-1.5 w-1.5 rounded-full bg-black dark:bg-white"
               />
-              Purple
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--metro-aqua)]/15 px-2.5 py-1 text-[11px] font-semibold text-[#0E647A] dark:text-[#BAE6FD]">
+              Purple Line
+            </GlassChip>
+            <GlassChip variant="default" size="sm">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[var(--metro-aqua)]"
+                className="h-1.5 w-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600"
               />
-              Aqua
-            </span>
+              Aqua Line
+            </GlassChip>
           </div>
         </div>
 
@@ -152,37 +159,62 @@ function BootEntryContent() {
           reach, station safety scores, and Saathi voice guidance.
         </p>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--glass-border)] pt-5">
-          <div className="flex items-start gap-2.5">
-            <Compass
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--saffron)]"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                Station-first map
-              </p>
-              <p className="text-[12px] leading-[1.4] text-[var(--ink-muted)] tabular-nums">
-                5, 10 &amp; 15 min walks
-              </p>
+        {/* Bento Grid Features */}
+        <div className="mt-6 grid grid-cols-2 gap-2.5">
+          <div className="col-span-2 rounded-[20px] border border-black/8 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-4 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                  Station-first discovery
+                </span>
+                <h3 className="text-[15px] font-bold text-[var(--ink-primary)]">
+                  Pedestrian Isochrone Maps
+                </h3>
+                <p className="text-[13px] leading-relaxed text-[var(--ink-muted)]">
+                  Real 5, 10 &amp; 15-minute walking reaches from any Pune metro
+                  station entrance.
+                </p>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[14px] bg-black/5 dark:bg-white/10 text-[var(--ink-primary)]">
+                <Compass
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </span>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5">
-            <ShieldCheck
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ok)]"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                Safety ready
-              </p>
-              <p className="text-[12px] leading-[1.4] text-[var(--ink-muted)] tabular-nums">
-                112 &amp; live SOS link
-              </p>
-            </div>
+          <div className="rounded-[20px] border border-black/8 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-3.5 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[12px] bg-black/5 dark:bg-white/10 text-[var(--ink-primary)] mb-2.5">
+              <ShieldCheck
+                className="h-4.5 w-4.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </span>
+            <h4 className="text-[13px] font-bold text-[var(--ink-primary)]">
+              Safety Ready
+            </h4>
+            <p className="mt-1 text-[12px] leading-snug text-[var(--ink-muted)]">
+              Station safety indices, 112 SOS &amp; live links.
+            </p>
+          </div>
+
+          <div className="rounded-[20px] border border-black/8 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-3.5 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[12px] bg-black/5 dark:bg-white/10 text-[var(--ink-primary)] mb-2.5">
+              <Mic
+                className="h-4.5 w-4.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </span>
+            <h4 className="text-[13px] font-bold text-[var(--ink-primary)]">
+              Saathi Voice
+            </h4>
+            <p className="mt-1 text-[12px] leading-snug text-[var(--ink-muted)]">
+              Multilingual Marathi/Hindi voice assistance.
+            </p>
           </div>
         </div>
 
@@ -218,7 +250,7 @@ function BootEntryContent() {
         <div className="mt-6 flex flex-col gap-2.5">
           <Link
             href="/start"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--saffron)] px-5 py-3 text-[15px] font-semibold text-[#11101C] shadow-[0_8px_22px_-6px_rgba(255,122,0,0.48)] transition-[transform,filter] duration-[140ms] ease-[var(--ease-decel)] hover:brightness-105 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-black text-white dark:bg-white dark:text-black px-5 py-3 text-[15px] font-semibold shadow-sm transition-[transform,filter] duration-[140ms] ease-[var(--ease-decel)] hover:bg-neutral-800 dark:hover:bg-neutral-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
           >
             <span>Get started in Pune</span>
             <ArrowRight
@@ -231,7 +263,7 @@ function BootEntryContent() {
           <div className="grid grid-cols-2 gap-2.5">
             <Link
               href="/home"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] liquid-glass px-4 py-2.5 text-[14px] font-medium text-[var(--ink-primary)] transition-[transform,background-color] duration-[140ms] ease-[var(--ease-decel)] hover:bg-[var(--glass-elevated)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] liquid-glass border border-neutral-200/80 dark:border-neutral-800 px-4 py-2.5 text-[14px] font-medium text-[var(--ink-primary)] transition-[transform,background-color] duration-[140ms] ease-[var(--ease-decel)] hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
             >
               Home
             </Link>
@@ -255,11 +287,11 @@ export default function HomePage() {
     <main className="relative flex min-h-dvh-safe flex-col items-center justify-center overflow-hidden px-4 py-8 pt-safe pb-safe-dock">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--saffron)]/14 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-black/[0.03] dark:bg-white/[0.04] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-[var(--metro-aqua)]/12 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-black/[0.03] dark:bg-white/[0.04] blur-3xl"
       />
 
       <Suspense

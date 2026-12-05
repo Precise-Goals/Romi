@@ -373,19 +373,21 @@ export function StationSheet({
       <div className="mb-4 grid grid-cols-2 gap-2.5">
         <Link
           href={`/saathi?stationId=${encodeURIComponent(item.id)}&stationName=${encodeURIComponent(item.name)}`}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--indigo)] px-3 py-2 text-[14px] font-semibold text-[#F4F4FA]"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[28px] bg-black text-white dark:bg-white dark:text-black border border-black dark:border-white px-4 py-2 text-[14px] font-semibold transition active:scale-95"
         >
-          <Mic className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <Mic className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           Ask Saathi
         </Link>
 
         <GlassButton
-          variant="primary"
+          variant="secondary"
           size="md"
+          rounded="card"
           loading={tripSaving}
           disabled={tripAdded}
           onClick={handleAddToTrip}
-          leftIcon={<Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
+          leftIcon={<Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+          className="rounded-[28px] border border-neutral-200 dark:border-neutral-800"
         >
           {tripAdded ? "Saved to Trips" : "Add to trip"}
         </GlassButton>
@@ -394,12 +396,13 @@ export function StationSheet({
       {/* 5/10/15m ORS Isochrone Toggle */}
       <div className="mb-4 space-y-2">
         <GlassButton
-          variant={isochroneActive ? "indigo" : "ghost"}
+          variant={isochroneActive ? "primary" : "ghost"}
           size="md"
+          rounded="card"
           loading={isoLoading}
           onClick={handleToggleIsochrone}
-          leftIcon={<Footprints className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
-          className="w-full"
+          leftIcon={<Footprints className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+          className="w-full rounded-[28px] border border-neutral-200 dark:border-neutral-800"
         >
           {isochroneActive
             ? "Hide 5 / 10 / 15m walking reach"
@@ -418,40 +421,39 @@ export function StationSheet({
       </div>
 
       {/* Crowd Meter + 1-tap Report */}
-      <GlassSurface className="mb-4 space-y-3 p-4">
+      <div className="mb-4 space-y-3 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-800/60 p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[var(--saffron)]" strokeWidth={1.75} aria-hidden="true" />
-            <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+            <Users className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} aria-hidden="true" />
+            <h3 className="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">
               Crowd Meter
             </h3>
           </div>
           {telemetryLoading ? (
             <GlassSkeleton variant="line" className="w-20" />
           ) : activeCrowd ? (
-            <span className="text-[14px] font-bold text-[var(--ink-primary)] tabular-nums">
+            <span className="text-[14px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
               {activeCrowd.label} · {activeCrowd.score}/100
             </span>
           ) : null}
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-4 gap-2">
           {CROWD_REPORT_OPTIONS.map((opt) => (
-            <GlassButton
+            <button
               key={opt.label}
-              variant="ghost"
-              size="md"
-              loading={reportSubmitting === opt.level}
+              type="button"
+              disabled={reportSubmitting !== null}
               onClick={() => handleCrowdReport(opt.level, opt.label)}
-              className="px-2 text-[12px]"
+              className="flex min-h-[38px] items-center justify-center rounded-[18px] border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-2 text-[12px] font-semibold text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
             >
               {opt.label}
-            </GlassButton>
+            </button>
           ))}
         </div>
 
         {reportStatus && (
-          <p className="text-[12px] font-medium text-[var(--ok)]">
+          <p className="text-[12px] font-medium text-neutral-900 dark:text-neutral-100">
             {reportStatus}
           </p>
         )}
@@ -462,18 +464,18 @@ export function StationSheet({
             requestId={reportError.requestId}
           />
         )}
-      </GlassSurface>
+      </div>
 
       {/* Safety Score + Formula Toggle */}
-      <GlassSurface className="mb-4 space-y-2.5 p-4">
+      <div className="mb-4 space-y-2.5 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-800/60 p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[var(--ok)]" strokeWidth={1.75} aria-hidden="true" />
-            <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+            <ShieldCheck className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} aria-hidden="true" />
+            <h3 className="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">
               Safety Score
             </h3>
           </div>
-          <span className="text-[14px] font-bold text-[var(--ink-primary)] tabular-nums">
+          <span className="text-[14px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
             {activeSafety.label} · {activeSafety.score}/100
           </span>
         </div>
@@ -482,16 +484,16 @@ export function StationSheet({
           type="button"
           onClick={() => setFormulaOpen((o) => !o)}
           aria-expanded={formulaOpen}
-          className="flex min-h-[38px] w-full items-center justify-between rounded-[var(--radius-control)] bg-[var(--ink-primary)]/6 px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-primary)]"
+          className="flex min-h-[38px] w-full items-center justify-between rounded-[20px] bg-neutral-200/50 dark:bg-neutral-700/50 px-3 py-1.5 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100"
         >
           <span className="inline-flex items-center gap-1.5">
-            <Info className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <Info className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             Safety score formula &amp; breakdown
           </span>
           {formulaOpen ? (
-            <ChevronUp className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <ChevronUp className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           ) : (
-            <ChevronDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <ChevronDown className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           )}
         </button>
 
@@ -503,82 +505,82 @@ export function StationSheet({
                 className="flex items-start justify-between gap-2 text-[12px]"
               >
                 <div className="min-w-0">
-                  <p className="font-medium text-[var(--ink-primary)]">{row.label}</p>
-                  <p className="text-[var(--ink-muted)]">{row.reason}</p>
+                  <p className="font-medium text-neutral-900 dark:text-neutral-100">{row.label}</p>
+                  <p className="text-neutral-500 dark:text-neutral-400">{row.reason}</p>
                 </div>
-                <span className="shrink-0 font-semibold text-[var(--ink-primary)] tabular-nums">
+                <span className="shrink-0 font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                   {row.delta > 0 ? `+${row.delta}` : row.delta}
                 </span>
               </div>
             ))}
-            <p className="pt-1 text-[11px] text-[var(--ink-muted)]">
+            <p className="pt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
               {activeSafety.disclaimer}
             </p>
           </div>
         )}
-      </GlassSurface>
+      </div>
 
       {/* Nearest Hospital & Police */}
       <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <GlassSurface className="p-3.5">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-primary)]">
-            <Building2 className="h-4 w-4 text-[var(--danger)]" strokeWidth={1.75} aria-hidden="true" />
+        <div className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-800/60 p-4">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+            <Building2 className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} aria-hidden="true" />
             Nearest Hospital
           </div>
           {nearestHospital ? (
-            <div className="mt-1.5 space-y-1">
-              <p className="text-[13px] font-medium text-[var(--ink-primary)]">
+            <div className="mt-2 space-y-1">
+              <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
                 {nearestHospital.name}
               </p>
-              <p className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+              <p className="text-[12px] text-neutral-500 dark:text-neutral-400 tabular-nums">
                 {nearestHospital.distanceMeters} m · {nearestHospital.walkingMinutes} min walk
               </p>
               {nearestHospital.phone && (
                 <a
                   href={`tel:${nearestHospital.phone}`}
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--saffron)]"
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 underline mt-1"
                 >
-                  <Phone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {nearestHospital.phone}
                 </a>
               )}
             </div>
           ) : (
-            <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
+            <p className="mt-1 text-[12px] text-neutral-500 dark:text-neutral-400">
               No hospital data nearby.
             </p>
           )}
-        </GlassSurface>
+        </div>
 
-        <GlassSurface className="p-3.5">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-primary)]">
-            <ShieldAlert className="h-4 w-4 text-[var(--indigo)] dark:text-[#A5B4FC]" strokeWidth={1.75} aria-hidden="true" />
+        <div className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-800/60 p-4">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+            <ShieldAlert className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} aria-hidden="true" />
             Nearest Police
           </div>
           {nearestPolice ? (
-            <div className="mt-1.5 space-y-1">
-              <p className="text-[13px] font-medium text-[var(--ink-primary)]">
+            <div className="mt-2 space-y-1">
+              <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
                 {nearestPolice.name}
               </p>
-              <p className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+              <p className="text-[12px] text-neutral-500 dark:text-neutral-400 tabular-nums">
                 {nearestPolice.distanceMeters} m · {nearestPolice.walkingMinutes} min walk
               </p>
               {nearestPolice.phone && (
                 <a
                   href={`tel:${nearestPolice.phone}`}
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--saffron)]"
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 underline mt-1"
                 >
-                  <Phone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {nearestPolice.phone}
                 </a>
               )}
             </div>
           ) : (
-            <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
+            <p className="mt-1 text-[12px] text-neutral-500 dark:text-neutral-400">
               Call 112 in an emergency.
             </p>
           )}
-        </GlassSurface>
+        </div>
       </div>
 
       {/* Walking-time nearby POIs */}
@@ -597,18 +599,18 @@ export function StationSheet({
             {nearbyPois.map((poi) => (
               <li
                 key={poi.id}
-                className="liquid-glass flex items-center justify-between gap-3 rounded-[var(--radius-control)] px-3.5 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-[24px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/50 px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[14px] font-medium text-[var(--ink-primary)]">
+                  <p className="truncate text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">
                     {poi.name}
                   </p>
-                  <p className="text-[12px] uppercase tracking-wide text-[var(--ink-muted)]">
+                  <p className="text-[12px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
                     {poi.category}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-[var(--ink-primary)] tabular-nums">
-                  <Clock className="h-3.5 w-3.5 text-[var(--saffron)]" strokeWidth={1.75} aria-hidden="true" />
+                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                  <Clock className="h-3.5 w-3.5 text-neutral-500" strokeWidth={1.75} aria-hidden="true" />
                   {poi.walkingMinutes ?? 1} min
                 </span>
               </li>

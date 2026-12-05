@@ -29,10 +29,10 @@ export function LiquidOrb({
   const isError = state === "error";
 
   const ringColor = isEmergency
-    ? "from-[#E53935]/70 via-[#FF7A00]/60 to-[#1B1464]/50"
+    ? "from-neutral-950 via-neutral-700 to-neutral-900 dark:from-white dark:via-neutral-400 dark:to-neutral-100"
     : isError
-      ? "from-[#E53935]/40 via-[#52506A]/40 to-[#11101C]/40"
-      : "from-[#FF7A00]/65 via-[#00A8CC]/55 to-[#7B2CBF]/65";
+      ? "from-neutral-600 via-neutral-400 to-neutral-700"
+      : "from-neutral-900 via-neutral-400 to-neutral-900 dark:from-neutral-100 dark:via-neutral-500 dark:to-neutral-200";
 
   return (
     <div
@@ -42,18 +42,18 @@ export function LiquidOrb({
       <motion.div
         animate={{ scale: activeScale }}
         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative h-full w-full rounded-full bg-gradient-to-br ${ringColor} p-[2px] shadow-[0_16px_48px_-10px_rgba(27,20,100,0.45)]`}
+        className={`relative h-full w-full rounded-full bg-gradient-to-br ${ringColor} p-[2px] shadow-[0_16px_48px_-10px_rgba(0,0,0,0.18)] dark:shadow-[0_16px_48px_-10px_rgba(255,255,255,0.08)]`}
       >
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[var(--glass-elevated)] backdrop-blur-2xl">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-900 backdrop-blur-2xl">
           <div
             aria-hidden="true"
-            className="absolute inset-2 rounded-full bg-gradient-to-tr from-[var(--saffron)]/35 via-[var(--metro-aqua)]/25 to-[var(--metro-purple)]/35 blur-md"
+            className="absolute inset-2 rounded-full bg-gradient-to-tr from-neutral-200/50 via-neutral-300/30 to-neutral-200/50 dark:from-neutral-800/50 dark:via-neutral-700/30 dark:to-neutral-800/50 blur-md"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border border-white/40"
+            className="absolute inset-0 rounded-full border border-neutral-300/60 dark:border-neutral-700/60"
           />
-          <span className="relative z-10 text-xs font-semibold tracking-wide text-[var(--ink-primary)] uppercase tabular-nums">
+          <span className="relative z-10 text-xs font-semibold tracking-wider text-neutral-900 dark:text-neutral-100 uppercase tabular-nums">
             {state === "listening"
               ? "Listening"
               : state === "speaking"

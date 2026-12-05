@@ -363,43 +363,43 @@ export function LiveTab({
 
   if (endedSummary) {
     return (
-      <GlassSurface variant="elevated" className="p-5 space-y-4">
+      <GlassSurface variant="elevated" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-6 space-y-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] bg-[var(--ok)]/15 text-[var(--ok)]">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700">
             <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
           </span>
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-[var(--ok)]">
+            <p className="text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Trip Completed
             </p>
-            <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
+            <h2 className="text-[18px] font-bold text-neutral-900 dark:text-neutral-100">
               {endedSummary.title}
             </h2>
           </div>
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3">
-            <p className="text-[11px] font-medium uppercase text-[var(--ink-muted)]">
+          <div className="rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-3">
+            <p className="text-[11px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
               Distance
             </p>
-            <p className="mt-0.5 text-[18px] font-bold tabular-nums">
+            <p className="mt-0.5 text-[18px] font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
               {endedSummary.distanceKm.toFixed(2)} km
             </p>
           </div>
-          <div className="rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3">
-            <p className="text-[11px] font-medium uppercase text-[var(--ink-muted)]">
+          <div className="rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-3">
+            <p className="text-[11px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
               Duration
             </p>
-            <p className="mt-0.5 text-[18px] font-bold tabular-nums">
+            <p className="mt-0.5 text-[18px] font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
               {endedSummary.durationMinutes} min
             </p>
           </div>
-          <div className="rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3">
-            <p className="text-[11px] font-medium uppercase text-[var(--ink-muted)]">
+          <div className="rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-3">
+            <p className="text-[11px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
               CO₂ Saved
             </p>
-            <p className="mt-0.5 text-[18px] font-bold text-[var(--ok)] tabular-nums">
+            <p className="mt-0.5 text-[18px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
               {endedSummary.co2SavedGrams} g
             </p>
           </div>
@@ -435,21 +435,23 @@ export function LiveTab({
 
   if (!activeTrip) {
     return (
-      <GlassSurface variant="surface" className="p-6 text-center space-y-3">
+      <GlassSurface variant="surface" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-8 text-center space-y-3">
         <Navigation
-          className="mx-auto h-8 w-8 text-[var(--saffron)]"
+          className="mx-auto h-8 w-8 text-neutral-900 dark:text-neutral-100"
           strokeWidth={1.75}
         />
-        <h2 className="text-[18px] font-semibold text-[var(--ink-primary)]">
+        <h2 className="text-[18px] font-semibold text-neutral-900 dark:text-neutral-100">
           No active live trip
         </h2>
-        <p className="text-[14px] text-[var(--ink-muted)]">
+        <p className="text-[14px] text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto">
           Plan a Pune Metro or walking journey first, then confirm to start
           live GPS breadcrumb tracking.
         </p>
-        <GlassButton variant="primary" size="md" onClick={onSwitchToPlan}>
-          Go to Plan
-        </GlassButton>
+        <div className="pt-2">
+          <GlassButton variant="primary" size="md" onClick={onSwitchToPlan}>
+            Go to Plan
+          </GlassButton>
+        </div>
       </GlassSurface>
     );
   }
@@ -468,17 +470,17 @@ export function LiveTab({
         />
       )}
 
-      <GlassSurface variant="elevated" className="p-4 space-y-4">
+      <GlassSurface variant="elevated" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-[var(--ok)]/15 px-2.5 py-0.5 text-[12px] font-semibold text-[var(--ok)]">
-              <Radio className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">
+              <Radio className="h-3.5 w-3.5 animate-pulse" strokeWidth={1.75} />
               Live Tracking
             </span>
-            <h2 className="mt-1.5 text-[18px] font-bold text-[var(--ink-primary)] truncate">
+            <h2 className="mt-2 text-[18px] font-bold text-neutral-900 dark:text-neutral-100 truncate">
               {activeTrip.title}
             </h2>
-            <p className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+            <p className="text-[12px] text-neutral-500 dark:text-neutral-400 tabular-nums">
               Started {new Date(activeTrip.startedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               {" · "}
               {activeTrip.pointCount} breadcrumbs
@@ -500,13 +502,13 @@ export function LiveTab({
           <button
             type="button"
             onClick={() => setWakeLockEnabled((v) => !v)}
-            className="flex min-h-[44px] items-center justify-between rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-2 text-left"
+            className="flex min-h-[44px] items-center justify-between rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3.5 py-2 text-left"
           >
-            <span className="flex items-center gap-2 text-[13px] font-medium">
-              <Smartphone className="h-4 w-4 text-[var(--saffron)]" />
+            <span className="flex items-center gap-2 text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
+              <Smartphone className="h-4 w-4 text-neutral-700 dark:text-neutral-300" />
               Screen Wake Lock
             </span>
-            <span className="text-[12px] font-semibold text-[var(--ink-muted)]">
+            <span className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400">
               {!wakeLockSupported
                 ? "Unsupported"
                 : wakeLockActive
@@ -517,12 +519,12 @@ export function LiveTab({
             </span>
           </button>
 
-          <div className="flex min-h-[44px] items-center justify-between rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-2">
-            <span className="flex items-center gap-2 text-[13px] font-medium">
-              <Clock className="h-4 w-4 text-[var(--metro-aqua)]" />
+          <div className="flex min-h-[44px] items-center justify-between rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3.5 py-2">
+            <span className="flex items-center gap-2 text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
+              <Clock className="h-4 w-4 text-neutral-700 dark:text-neutral-300" />
               Sampler (20s)
             </span>
-            <span className="text-[12px] font-semibold text-[var(--ink-muted)] tabular-nums">
+            <span className="text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 tabular-nums">
               {activeTrip.lastLocation
                 ? `${activeTrip.lastLocation.lat.toFixed(4)}, ${activeTrip.lastLocation.lng.toFixed(4)}`
                 : "Awaiting fix"}
@@ -533,7 +535,7 @@ export function LiveTab({
 
         {/* Stop Timeline */}
         <div className="space-y-2">
-          <h3 className="text-[12px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+          <h3 className="text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
             Stop Timeline
           </h3>
           {activeTrip.plannedStops.length > 0 ? (
@@ -541,27 +543,27 @@ export function LiveTab({
               {activeTrip.plannedStops.map((stop, index) => (
                 <li
                   key={`${stop.name}-${index}`}
-                  className="flex items-center gap-3 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3 py-2.5"
                 >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--saffron)]/20 text-[12px] font-bold text-[var(--saffron)] tabular-nums">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-200 dark:bg-neutral-800 text-[12px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
                     {index + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-medium text-[var(--ink-primary)] truncate">
+                    <p className="text-[14px] font-medium text-neutral-900 dark:text-neutral-100 truncate">
                       {stop.name}
                     </p>
                     {stop.category && (
-                      <p className="text-[11px] uppercase text-[var(--ink-muted)]">
+                      <p className="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                         {stop.category}
                       </p>
                     )}
                   </div>
-                  <MapPin className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+                  <MapPin className="h-4 w-4 shrink-0 text-neutral-400 dark:text-neutral-500" />
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="text-[13px] text-[var(--ink-muted)]">
+            <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
               No intermediate stops added. Breadcrumbs are recorded every 20 seconds.
             </p>
           )}
@@ -569,8 +571,8 @@ export function LiveTab({
 
         {/* Share live link */}
         {liveShareUrl && (
-          <div className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3 py-2">
-            <span className="truncate text-[12px] font-medium text-[var(--ink-primary)] tabular-nums">
+          <div className="flex items-center justify-between gap-2 rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3 py-2">
+            <span className="truncate text-[12px] font-medium text-neutral-900 dark:text-neutral-100 tabular-nums">
               {liveShareUrl}
             </span>
             <GlassButton
@@ -614,8 +616,8 @@ export function LiveTab({
           </GlassButton>
         </div>
 
-        <p className="flex items-center gap-1.5 text-[12px] text-[var(--ink-muted)]">
-          <Leaf className="h-3.5 w-3.5 text-[var(--ok)]" />
+        <p className="flex items-center gap-1.5 text-[12px] text-neutral-500 dark:text-neutral-400">
+          <Leaf className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
           CO₂ savings are calculated against a 120 g/km car baseline on completion.
         </p>
       </GlassSurface>

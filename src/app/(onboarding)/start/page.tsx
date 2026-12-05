@@ -379,13 +379,33 @@ function OnboardingFlow() {
       if (!user) {
         try {
           await signInAnonymously(auth);
-        } catch (err) {
-          logError("Onboarding:AnonymousAuth", err);
-          setApiError({
-            code: "AUTH_BOOTSTRAP_FAILED",
-            message:
-              "Unable to start a secure onboarding session. Check your connection and retry.",
-          });
+        } catch (err: unknown) {
+          const fbErr = err as { code?: string; message?: string };
+          // If anonymous authentication is disabled on the Firebase project, allow the user
+          // to continue smoothly to Phase 2 where they link/create Email or Google auth.
+          if (
+            fbErr?.code === "auth/admin-restricted-operation" ||
+            fbErr?.code === "auth/operation-not-allowed"
+          ) {
+            console.info(
+              "[Romi:Auth] Anonymous auth restricted; continuing with local onboarding session.",
+            );
+            const guestDraft = await loadOnboardingDraft("romi_guest_session");
+            if (guestDraft) {
+              if (guestDraft.fullName) setFullName(guestDraft.fullName);
+              if (guestDraft.email) setEmail(guestDraft.email);
+              if (guestDraft.phone) setPhone(guestDraft.phone);
+              if (guestDraft.dob) setDob(guestDraft.dob);
+              if (guestDraft.currentPhase && guestDraft.currentPhase > 1) {
+                setPhase(guestDraft.currentPhase);
+              }
+            }
+          } else {
+            console.warn(
+              "[Romi:Auth] Anonymous session check deferred:",
+              fbErr?.message || err,
+            );
+          }
           setInitializing(false);
         }
         return;
@@ -407,9 +427,9 @@ function OnboardingFlow() {
 
   const persistLocalDraft = useCallback(
     async (nextPhase: number, status = onboardingStatus) => {
-      if (!firebaseUser) return;
+      const uid = firebaseUser?.uid ?? "romi_guest_session";
       const draft: OnboardingDraft = {
-        uid: firebaseUser.uid,
+        uid,
         romiId,
         currentPhase: nextPhase,
         onboardingStatus: status,
@@ -991,7 +1011,7 @@ function OnboardingFlow() {
                 </span>
                 <div className="relative flex items-center">
                   <span className="inline-flex min-h-[46px] items-center gap-1.5 rounded-l-[var(--radius-control)] border border-r-0 border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 text-[14px] font-semibold text-[var(--ink-primary)] tabular-nums">
-                    <Phone className="h-4 w-4 text-[var(--saffron)]" strokeWidth={1.75} />
+                    <Phone className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={1.75} />
                     +91
                   </span>
                   <input
@@ -1001,7 +1021,7 @@ function OnboardingFlow() {
                     value={phone.replace(/^\+91/, "")}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="9822012345"
-                    className="min-h-[46px] w-full rounded-r-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--saffron)] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-r-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] text-[var(--ink-primary)] tabular-nums placeholder:text-[var(--ink-muted)]/70 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                   />
                 </div>
               </label>
@@ -1143,11 +1163,11 @@ function OnboardingFlow() {
               {ageCompliance === "minor_13_17" && (
                 <GlassSurface
                   variant="control"
-                  className="border-[var(--saffron)]/45 p-3.5"
+                  className="border-neutral-400 dark:border-neutral-600 p-3.5"
                 >
                   <div className="flex items-start gap-2.5">
                     <ShieldCheck
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--saffron)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-neutral-900 dark:text-neutral-100"
                       strokeWidth={1.75}
                     />
                     <p className="text-[13px] leading-[1.45] text-[var(--ink-primary)]">
@@ -1176,7 +1196,7 @@ function OnboardingFlow() {
                   value={pan}
                   onChange={(e) => setPan(e.target.value.toUpperCase())}
                   placeholder="ABCDE1234F"
-                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] uppercase tracking-wider text-[var(--ink-primary)] tabular-nums placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--saffron)] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 text-[15px] uppercase tracking-wider text-[var(--ink-primary)] tabular-nums placeholder:text-[var(--ink-muted)]/70 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
                 />
               </label>
 
@@ -1215,7 +1235,7 @@ function OnboardingFlow() {
                       onClick={() => setDesignationType(option)}
                       className={`min-h-[44px] rounded-[var(--radius-pill)] px-4 py-2 text-[14px] font-semibold transition-colors ${
                         selected
-                          ? "bg-[var(--saffron)] text-[#11101C]"
+                          ? "bg-black text-white dark:bg-white dark:text-black"
                           : "liquid-glass text-[var(--ink-primary)]"
                       }`}
                     >
@@ -1284,7 +1304,7 @@ function OnboardingFlow() {
                   type="checkbox"
                   checked={consentGiven}
                   onChange={(e) => setConsentGiven(e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-[var(--saffron)]"
+                  className="mt-1 h-4 w-4 accent-black dark:accent-white"
                 />
                 <span className="text-[13px] leading-[1.45] text-[var(--ink-primary)]">
                   I consent under India&apos;s DPDP Act 2023 to Romi processing
@@ -1298,7 +1318,7 @@ function OnboardingFlow() {
                   type="checkbox"
                   checked={includeTrustedContact}
                   onChange={(e) => setIncludeTrustedContact(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--saffron)]"
+                  className="h-4 w-4 accent-black dark:accent-white"
                 />
                 <span className="text-[14px] font-semibold text-[var(--ink-primary)]">
                   Add a Trusted Contact for SOS live location sharing

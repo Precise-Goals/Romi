@@ -1,26 +1,41 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LocateFixed, Search, X } from "lucide-react";
-import { GlassButton } from "@/components/glass";
+import {
+  Building2,
+  Bus,
+  Coffee,
+  CreditCard,
+  Hotel,
+  Landmark,
+  LocateFixed,
+  Search,
+  Shield,
+  Sparkles,
+  Train,
+  TrainFront,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import type { MobilityCategory, PuneMobilityItem } from "@/lib/data/puneData";
 
 export interface LayerChip {
   id: MobilityCategory;
   label: string;
+  icon: LucideIcon;
 }
 
 export const EXPLORE_LAYER_CHIPS: readonly LayerChip[] = [
-  { id: "metro", label: "Metro" },
-  { id: "rail", label: "Rail" },
-  { id: "bus", label: "Bus" },
-  { id: "hospital", label: "Hospital" },
-  { id: "police", label: "Police" },
-  { id: "tourist", label: "Tourist" },
-  { id: "stay", label: "Stay" },
-  { id: "food", label: "Food" },
-  { id: "atm", label: "ATM" },
-  { id: "toilets", label: "Toilets" },
+  { id: "metro", label: "Metro", icon: TrainFront },
+  { id: "rail", label: "Rail", icon: Train },
+  { id: "bus", label: "Bus", icon: Bus },
+  { id: "hospital", label: "Hospital", icon: Building2 },
+  { id: "police", label: "Police", icon: Shield },
+  { id: "tourist", label: "Tourist", icon: Landmark },
+  { id: "stay", label: "Stay", icon: Hotel },
+  { id: "food", label: "Food", icon: Coffee },
+  { id: "atm", label: "ATM", icon: CreditCard },
+  { id: "toilets", label: "Toilets", icon: Sparkles },
 ];
 
 export interface ExploreSearchBarProps {
@@ -65,12 +80,12 @@ export function ExploreSearchBar({
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-30 mx-auto flex max-w-2xl flex-col gap-2 px-3 pt-safe">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-30 mx-auto flex max-w-3xl flex-col gap-2.5 px-3 pt-safe">
       <div className="pointer-events-auto relative mt-2 flex items-center gap-2">
-        <div className="liquid-glass-elevated flex min-h-[46px] flex-1 items-center gap-2 rounded-[var(--radius-pill)] px-3.5">
+        <div className="flex min-h-[50px] flex-1 items-center gap-2.5 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 px-4 shadow-sm backdrop-blur-md">
           <Search
-            className="h-4 w-4 shrink-0 text-[var(--ink-muted)]"
-            strokeWidth={1.75}
+            className="h-4 w-4 shrink-0 text-neutral-500 dark:text-neutral-400"
+            strokeWidth={2}
             aria-hidden="true"
           />
           <input
@@ -83,37 +98,35 @@ export function ExploreSearchBar({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Pune Metro, hospitals, spots..."
             aria-label="Search Pune stations and places"
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[14px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"
             >
-              <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>
 
-        <GlassButton
-          variant="ghost"
-          size="icon"
-          rounded="pill"
-          loading={locating}
+        <button
+          type="button"
           onClick={onLocateMe}
+          disabled={locating}
           aria-label="Center map on my location"
-          className="liquid-glass-elevated shrink-0"
+          className="inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 text-neutral-900 dark:text-neutral-100 shadow-sm backdrop-blur-md transition hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-95 disabled:opacity-50"
         >
-          <LocateFixed className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-        </GlassButton>
+          <LocateFixed className={`h-5 w-5 ${locating ? "animate-spin" : ""}`} strokeWidth={2} aria-hidden="true" />
+        </button>
 
         {focused && suggestions.length > 0 && (
           <ul
             role="listbox"
             aria-label="Search suggestions"
-            className="liquid-glass-elevated absolute inset-x-0 top-[54px] z-40 max-h-64 overflow-y-auto rounded-[var(--radius-card)] p-1.5"
+            className="absolute inset-x-0 top-[58px] z-40 max-h-72 overflow-y-auto rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-900/95 p-2 shadow-lg backdrop-blur-lg"
           >
             {suggestions.map((item) => (
               <li key={item.id}>
@@ -123,19 +136,19 @@ export function ExploreSearchBar({
                   aria-selected={false}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => handlePick(item)}
-                  className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 py-2 text-left transition-colors hover:bg-[var(--ink-primary)]/8"
+                  className="flex min-h-[46px] w-full items-center justify-between gap-2 rounded-[20px] px-3.5 py-2.5 text-left transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+                    <p className="truncate text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">
                       {item.name}
                     </p>
                     {item.line && (
-                      <p className="truncate text-[12px] text-[var(--ink-muted)]">
+                      <p className="truncate text-[12px] text-neutral-500 dark:text-neutral-400">
                         {item.line} line
                       </p>
                     )}
                   </div>
-                  <span className="shrink-0 rounded-[var(--radius-pill)] bg-[var(--ink-primary)]/8 px-2 py-0.5 text-[11px] font-semibold uppercase text-[var(--ink-muted)]">
+                  <span className="shrink-0 rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-neutral-600 dark:text-neutral-400">
                     {item.category}
                   </span>
                 </button>
@@ -145,27 +158,29 @@ export function ExploreSearchBar({
         )}
       </div>
 
-      {/* Layer toggle chips */}
+      {/* Layer toggle chips - Pure Monochrome */}
       <div
         role="group"
         aria-label="Map layer filters"
-        className="pointer-events-auto flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"
+        className="pointer-events-auto flex gap-2 overflow-x-auto pb-1 no-scrollbar"
       >
         {EXPLORE_LAYER_CHIPS.map((chip) => {
           const active = activeLayers.has(chip.id);
+          const Icon = chip.icon;
           return (
             <button
               key={chip.id}
               type="button"
               aria-pressed={active}
               onClick={() => onToggleLayer(chip.id)}
-              className={`min-h-[38px] shrink-0 rounded-[var(--radius-pill)] px-3.5 py-1.5 text-[13px] font-semibold transition-[transform,background-color,color,border-color] duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97] ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 active:scale-95 ${
                 active
-                  ? "bg-[var(--saffron)] text-[#11101C] border border-black/10 shadow-[0_6px_18px_-6px_rgba(255,122,0,0.45)]"
-                  : "liquid-glass text-[var(--ink-primary)]"
+                  ? "bg-black text-white dark:bg-white dark:text-black border border-black dark:border-white shadow-sm"
+                  : "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700"
               }`}
             >
-              {chip.label}
+              <Icon className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>{chip.label}</span>
             </button>
           );
         })}

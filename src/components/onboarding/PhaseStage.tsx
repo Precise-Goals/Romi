@@ -22,7 +22,7 @@ export function PhaseStage({
       aria-labelledby={`onboarding-phase-title-${phase}`}
       className="animate-romi-fade-up w-full"
     >
-      <GlassSurface variant="elevated" className="p-5 sm:p-6">
+      <GlassSurface variant="elevated" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6">
         <div className="space-y-1.5">
           <h1
             id={`onboarding-phase-title-${phase}`}

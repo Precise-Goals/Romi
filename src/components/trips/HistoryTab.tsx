@@ -175,22 +175,26 @@ export function HistoryTab({
       )}
 
       {!loading && !error && trips.length === 0 && (
-        <GlassSurface variant="surface" className="p-6 text-center space-y-3">
+        <div className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-8 text-center space-y-3 shadow-sm backdrop-blur-md">
           <RouteIcon
-            className="mx-auto h-8 w-8 text-[var(--saffron)]"
-            strokeWidth={1.75}
+            className="mx-auto h-8 w-8 text-neutral-900 dark:text-neutral-100"
+            strokeWidth={2}
           />
-          <h2 className="text-[18px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="text-[18px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
             No trips recorded yet
           </h2>
-          <p className="text-[14px] text-[var(--ink-muted)]">
+          <p className="text-[14px] text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto">
             Start a Pune Metro or walking journey from the Plan tab to track
             distance and CO₂ saved.
           </p>
-          <GlassButton variant="primary" size="md" onClick={onSwitchToPlan}>
+          <button
+            type="button"
+            onClick={onSwitchToPlan}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-black dark:border-white bg-black dark:bg-white px-5 text-[14px] font-bold text-white dark:text-black shadow-sm transition active:scale-95"
+          >
             Plan Your First Trip
-          </GlassButton>
-        </GlassSurface>
+          </button>
+        </div>
       )}
 
       {!loading && trips.length > 0 && (
@@ -201,22 +205,22 @@ export function HistoryTab({
 
             return (
               <li key={trip.id}>
-                <GlassSurface variant="surface" className="p-4 space-y-3">
+                <div className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-5 space-y-3.5 shadow-sm backdrop-blur-md">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`rounded-[var(--radius-pill)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                             trip.status === "completed"
-                              ? "bg-[var(--ok)]/15 text-[var(--ok)]"
+                              ? "bg-black text-white dark:bg-white dark:text-black border border-black dark:border-white"
                               : trip.status === "active"
-                                ? "bg-[var(--saffron)]/18 text-[var(--saffron)]"
-                                : "bg-[var(--ink-muted)]/15 text-[var(--ink-muted)]"
+                                ? "bg-neutral-800 text-white dark:bg-neutral-200 dark:text-black border border-neutral-700"
+                                : "border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200"
                           }`}
                         >
                           {trip.status}
                         </span>
-                        <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="text-[12px] text-neutral-500 tabular-nums">
                           {new Date(trip.startedAt).toLocaleDateString("en-IN", {
                             day: "numeric",
                             month: "short",
@@ -225,37 +229,37 @@ export function HistoryTab({
                           })}
                         </span>
                       </div>
-                      <h3 className="mt-1 text-[16px] font-semibold text-[var(--ink-primary)]">
+                      <h3 className="mt-1.5 text-[16px] font-bold text-neutral-900 dark:text-neutral-100">
                         {trip.title}
                       </h3>
                     </div>
 
                     {!isConfirming ? (
-                      <GlassButton
-                        variant="ghost"
-                        size="icon"
+                      <button
+                        type="button"
                         aria-label={`Delete ${trip.title}`}
                         onClick={() => setConfirmDeleteId(trip.id)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition"
                       >
-                        <Trash2 className="h-4 w-4 text-[var(--danger)]" />
-                      </GlassButton>
+                        <Trash2 className="h-4 w-4" strokeWidth={2} />
+                      </button>
                     ) : (
-                      <div className="flex items-center gap-1.5">
-                        <GlassButton
-                          variant="danger"
-                          size="md"
-                          loading={deletingId === trip.id}
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={deletingId === trip.id}
                           onClick={() => handleDeleteTrip(trip.id)}
+                          className="rounded-full border border-black dark:border-white bg-black dark:bg-white px-3 py-1 text-[12px] font-bold text-white dark:text-black shadow-sm"
                         >
                           Delete
-                        </GlassButton>
-                        <GlassButton
-                          variant="ghost"
-                          size="md"
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => setConfirmDeleteId(null)}
+                          className="rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-3 py-1 text-[12px] font-semibold text-neutral-700 dark:text-neutral-300"
                         >
                           Cancel
-                        </GlassButton>
+                        </button>
                       </div>
                     )}
                   </div>
@@ -265,20 +269,20 @@ export function HistoryTab({
                     {trip.modes.map((mode) => (
                       <span
                         key={mode}
-                        className="rounded-[var(--radius-pill)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-2.5 py-0.5 uppercase text-[var(--ink-primary)]"
+                        className="rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 uppercase text-[11px] font-bold text-neutral-800 dark:text-neutral-200"
                       >
                         {mode}
                       </span>
                     ))}
-                    <span className="inline-flex items-center gap-1 text-[var(--ink-muted)] tabular-nums">
+                    <span className="inline-flex items-center gap-1 text-neutral-500 tabular-nums">
                       <RouteIcon className="h-3.5 w-3.5" />
                       {trip.distanceKm.toFixed(2)} km
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[var(--ink-muted)] tabular-nums">
+                    <span className="inline-flex items-center gap-1 text-neutral-500 tabular-nums">
                       <Clock className="h-3.5 w-3.5" />
                       {trip.durationMinutes} min
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--ok)] tabular-nums">
+                    <span className="inline-flex items-center gap-1 font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                       <Leaf className="h-3.5 w-3.5" />
                       {trip.co2SavedGrams} g CO₂ saved
                     </span>
@@ -286,8 +290,8 @@ export function HistoryTab({
 
                   {/* Attached issues */}
                   {attachedIssues.length > 0 && (
-                    <div className="rounded-[var(--radius-control)] border border-[var(--danger)]/25 bg-[var(--danger)]/8 p-2.5 space-y-1">
-                      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#991B1B] dark:text-[#FECACA]">
+                    <div className="rounded-[18px] border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 p-3 space-y-1">
+                      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">
                         <AlertCircle className="h-3.5 w-3.5" />
                         {attachedIssues.length} safety{" "}
                         {attachedIssues.length === 1 ? "issue" : "issues"}{" "}
@@ -296,14 +300,14 @@ export function HistoryTab({
                       {attachedIssues.map((issue) => (
                         <p
                           key={issue.id}
-                          className="text-[12px] text-[var(--ink-primary)] truncate"
+                          className="text-[12px] text-neutral-700 dark:text-neutral-300 truncate"
                         >
                           [{issue.category} · {issue.severity}] {issue.note}
                         </p>
                       ))}
                     </div>
                   )}
-                </GlassSurface>
+                </div>
               </li>
             );
           })}

@@ -11,6 +11,12 @@ export {
   type GlassButtonSize,
 } from "./GlassButton";
 export {
+  GlassChip,
+  type GlassChipProps,
+  type GlassChipVariant,
+  type GlassChipSize,
+} from "./GlassChip";
+export {
   GlassSheet,
   type GlassSheetProps,
   type GlassSheetSnap,

@@ -3,15 +3,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
+  ArrowUpRight,
   Building2,
   CalendarRange,
+  Clock,
   CloudRain,
   Compass,
   Droplets,
   Hotel,
   Landmark,
   MapPin,
-  ShieldAlert,
+  Navigation,
+  Shield,
   Sparkles,
   Sun,
   TrainFront,
@@ -23,7 +27,6 @@ import {
   GlassButton,
   GlassSheet,
   GlassSkeleton,
-  GlassSurface,
 } from "@/components/glass";
 import { computeCrowdScore, type CrowdLabel } from "@/lib/crowd";
 import type { PuneMobilityItem } from "@/lib/data/puneData";
@@ -70,52 +73,52 @@ interface ApiErrorState {
 const QUICK_ACTIONS = [
   {
     label: "Nearest Metro",
+    description: "Rapid lines & interchanges",
     href: "/explore?category=metro&nearest=1",
     icon: TrainFront,
-    accent: "text-[var(--metro-purple)]",
   },
   {
-    label: "Nearest Hospital",
+    label: "Emergency Care",
+    description: "Hospitals & trauma centers",
     href: "/explore?category=hospital&nearest=1",
     icon: Building2,
-    accent: "text-[var(--danger)]",
   },
   {
-    label: "Police",
+    label: "Police Stations",
+    description: "Chowkis & safety posts",
     href: "/explore?category=police&nearest=1",
-    icon: ShieldAlert,
-    accent: "text-[var(--indigo)] dark:text-[#A5B4FC]",
+    icon: Shield,
   },
   {
-    label: "Stay near me",
+    label: "Stay Near Me",
+    description: "Hotels & transit stays",
     href: "/explore?category=stay&nearest=1",
     icon: Hotel,
-    accent: "text-[var(--metro-aqua)]",
   },
   {
-    label: "Tourist spots",
+    label: "Heritage & Culture",
+    description: "Historic Pune landmarks",
     href: "/explore?category=tourist",
     icon: Landmark,
-    accent: "text-[var(--saffron)]",
   },
   {
-    label: "Plan a day",
+    label: "Saathi Plan",
+    description: "Multimodal AI itinerary",
     href: "/saathi?prompt=Plan+a+day+in+Pune+by+Metro",
     icon: CalendarRange,
-    accent: "text-[var(--ok)]",
   },
 ] as const;
 
 function crowdBadgeClass(label: CrowdLabel): string {
   switch (label) {
     case "Calm":
-      return "bg-[var(--ok)]/16 text-[#15803D] dark:text-[#86EFAC]";
+      return "border border-neutral-200 dark:border-neutral-800 bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300";
     case "Moderate":
-      return "bg-[var(--metro-aqua)]/18 text-[#0E7490] dark:text-[#67E8F9]";
+      return "border border-neutral-300 dark:border-neutral-700 bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-200";
     case "Busy":
-      return "bg-[var(--saffron)]/20 text-[#9A3412] dark:text-[#FED7AA]";
+      return "border border-neutral-700 dark:border-neutral-300 bg-neutral-800 text-neutral-100 dark:bg-neutral-200 dark:text-neutral-900";
     case "Packed":
-      return "bg-[var(--danger)]/18 text-[#991B1B] dark:text-[#FECACA]";
+      return "border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black font-semibold";
   }
 }
 
@@ -273,250 +276,322 @@ export default function HomePage() {
   const firstName = profile?.firstName?.trim() || "Puneri";
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pt-safe pb-28">
-      {/* Header */}
-      <header className="flex items-center justify-between gap-3 pt-4">
-        <div className="min-w-0">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Pune &amp; PCMC · Live
-          </p>
-          <h1 className="truncate text-[24px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 pt-safe pb-28">
+      {/* Top Header Card */}
+      <header className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-2 w-2 rounded-full bg-black dark:bg-white animate-pulse" />
+            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-neutral-500 dark:text-neutral-400">
+              Pune &amp; PCMC · Live Mobility
+            </p>
+          </div>
+          <h1 className="mt-1 text-[28px] font-bold tracking-[-0.03em] text-neutral-900 dark:text-neutral-50">
             Namaskar, {firstName}
           </h1>
         </div>
 
         <GlassButton
-          variant="ghost"
+          variant="secondary"
           size="md"
-          rounded="pill"
+          rounded="card"
           onClick={() => setDrawerOpen(true)}
           aria-label="Open profile and Romi ID drawer"
           leftIcon={<User className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
-          className="shrink-0 tabular-nums"
+          rightIcon={<ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />}
+          className="shrink-0 rounded-[28px] border border-neutral-200 dark:border-neutral-800 tabular-nums shadow-sm"
         >
-          {profile?.romiId ? profile.romiId : "Romi ID"}
+          {profile?.romiId ? profile.romiId : "Romi Pass"}
         </GlassButton>
       </header>
 
-      {/* Live Weather & Air Quality Card */}
-      <section aria-label="Live Pune weather">
-        {weatherLoading ? (
-          <GlassSkeleton variant="card" lines={2} label="Loading live weather" />
-        ) : weatherError ? (
-          <ErrorBanner
-            code={weatherError.code}
-            message={weatherError.message}
-            requestId={weatherError.requestId}
-            title="Live weather unavailable"
-            onRetry={loadWeather}
-          />
-        ) : weather ? (
-          <GlassSurface variant="elevated" className="p-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2">
-                  {weather.weather.category === "rain" ||
-                  weather.weather.category === "storm" ? (
-                    <CloudRain
-                      className="h-5 w-5 text-[var(--metro-aqua)]"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Sun
-                      className="h-5 w-5 text-[var(--saffron)]"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <h2 className="text-[16px] font-semibold text-[var(--ink-primary)]">
-                    {weather.location.city} · {weather.weather.condition}
-                  </h2>
-                </div>
-                <p className="text-[13px] text-[var(--ink-muted)]">
-                  Feels like{" "}
-                  <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
-                    {weather.weather.apparentTemperatureC}°C
-                  </span>
-                  {weather.airQuality.available &&
-                    weather.airQuality.pm25 !== undefined && (
+      {/* Bento Grid Layout */}
+      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-romi-fade-up">
+        {/* Bento Tile 1: Live Weather & Micro-climate (Col span 2) */}
+        <section
+          aria-label="Live Pune weather and atmosphere"
+          className="col-span-1 md:col-span-2 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm backdrop-blur-md flex flex-col justify-between"
+        >
+          {weatherLoading ? (
+            <GlassSkeleton variant="card" lines={3} label="Loading live weather" />
+          ) : weatherError ? (
+            <ErrorBanner
+              code={weatherError.code}
+              message={weatherError.message}
+              requestId={weatherError.requestId}
+              title="Live weather unavailable"
+              onRetry={loadWeather}
+            />
+          ) : weather ? (
+            <div className="flex flex-col justify-between h-full gap-5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    {weather.weather.category === "rain" ||
+                    weather.weather.category === "storm" ? (
+                      <CloudRain className="h-5 w-5 text-neutral-900 dark:text-neutral-100" strokeWidth={2} />
+                    ) : (
+                      <Sun className="h-5 w-5 text-neutral-900 dark:text-neutral-100" strokeWidth={2} />
+                    )}
+                    <h2 className="text-[17px] font-semibold text-neutral-900 dark:text-neutral-100">
+                      {weather.location.city} · {weather.weather.condition}
+                    </h2>
+                  </div>
+                  <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+                    Feels like{" "}
+                    <span className="font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                      {weather.weather.apparentTemperatureC}°C
+                    </span>
+                    {weather.airQuality.available && weather.airQuality.pm25 !== undefined && (
                       <>
                         {" · "}PM2.5{" "}
-                        <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                        <span className="font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                           {weather.airQuality.pm25}
                         </span>{" "}
                         ({weather.airQuality.aqiCategory})
                       </>
                     )}
-                </p>
-              </div>
+                  </p>
+                </div>
 
-              <div className="text-right">
-                <p className="text-[28px] font-extrabold leading-none tracking-[-0.025em] text-[var(--ink-primary)] tabular-nums">
-                  {weather.weather.temperatureC}°
-                </p>
-                <div className="mt-1.5 flex items-center justify-end gap-2.5 text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
-                  {weather.weather.humidityPercent !== null && (
-                    <span className="inline-flex items-center gap-1">
-                      <Droplets className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      {weather.weather.humidityPercent}%
-                    </span>
-                  )}
-                  {weather.weather.windSpeedKmh !== null && (
-                    <span className="inline-flex items-center gap-1">
-                      <Wind className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      {weather.weather.windSpeedKmh} km/h
-                    </span>
-                  )}
+                <div className="text-right">
+                  <p className="text-[34px] font-extrabold leading-none tracking-[-0.03em] text-neutral-900 dark:text-neutral-100 tabular-nums">
+                    {weather.weather.temperatureC}°
+                  </p>
+                  <div className="mt-2 flex items-center justify-end gap-3 text-[12px] font-medium text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    {weather.weather.humidityPercent !== null && (
+                      <span className="inline-flex items-center gap-1">
+                        <Droplets className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        {weather.weather.humidityPercent}%
+                      </span>
+                    )}
+                    {weather.weather.windSpeedKmh !== null && (
+                      <span className="inline-flex items-center gap-1">
+                        <Wind className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        {weather.weather.windSpeedKmh} km/h
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
+
+              {(weather.advisories.rain || weather.advisories.heat) && (
+                <div className="rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-100/90 dark:bg-neutral-800/90 p-3 text-[12px] font-medium text-neutral-800 dark:text-neutral-200 flex items-center gap-2">
+                  <Activity className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <span>
+                    {weather.advisories.rain
+                      ? "Precipitation recorded. Concourse access open with sheltered walkways."
+                      : "Heat advisory. Hydration points active across interchange terminals."}
+                  </span>
+                </div>
+              )}
             </div>
+          ) : null}
+        </section>
 
-            {(weather.advisories.rain || weather.advisories.heat) && (
-              <p className="mt-3 rounded-[var(--radius-control)] bg-[var(--saffron)]/14 px-3 py-2 text-[12px] font-medium text-[var(--ink-primary)]">
-                {weather.advisories.rain
-                  ? "Rain active — allow extra walking time to Metro concourses."
-                  : "High heat advisory — carry water and prefer shaded Metro interchanges."}
+        {/* Bento Tile 2: Transit Pass & Quick Safety (Col span 1) */}
+        <section
+          aria-label="Transit identity and quick safety"
+          className="col-span-1 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm backdrop-blur-md flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-neutral-400">
+                Transit Card
+              </span>
+              <Sparkles className="h-4 w-4 text-neutral-900 dark:text-neutral-100" />
+            </div>
+            <div className="mt-3">
+              <p className="text-[20px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100 tabular-nums">
+                {profile?.romiId ?? "Guest Pass"}
               </p>
-            )}
-          </GlassSurface>
-        ) : null}
-      </section>
+              <p className="mt-1 text-[13px] text-neutral-500 dark:text-neutral-400">
+                {profile?.homeStation ? `Base station: ${profile.homeStation}` : "Pune Unified Transit Identity"}
+              </p>
+            </div>
+          </div>
 
-      {/* Station Crowd Marquee Ticker */}
-      {tickerEntries.length > 0 && (
-        <section aria-label="Live station crowd pulse">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
-              Station Crowd Pulse
-            </h2>
+          <div className="mt-5 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
             <Link
-              href="/explore"
-              className="text-[12px] font-semibold text-[var(--saffron)] hover:underline"
+              href="/safety"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
             >
-              Open map
+              <Shield className="h-4 w-4" />
+              Safety Center
+            </Link>
+            <Link
+              href="/trips"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+            >
+              <Navigation className="h-4 w-4" />
+              Trips
             </Link>
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {tickerEntries.map((entry) => (
+        </section>
+
+        {/* Bento Tile 3: Station Crowd Pulse (Col span 3) */}
+        {tickerEntries.length > 0 && (
+          <section
+            aria-label="Live station crowd pulse"
+            className="col-span-1 md:col-span-2 lg:col-span-3 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-5 shadow-sm backdrop-blur-md"
+          >
+            <div className="mb-3.5 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Activity className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} />
+                <h2 className="text-[15px] font-bold tracking-[-0.01em] text-neutral-900 dark:text-neutral-100">
+                  Station Crowd Pulse
+                </h2>
+              </div>
               <Link
-                key={entry.id}
-                href={`/explore?stationId=${encodeURIComponent(entry.id)}`}
-                className="liquid-glass flex min-h-[44px] shrink-0 items-center gap-2 rounded-[var(--radius-pill)] px-3.5 py-2 transition-transform duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97]"
+                href="/explore"
+                className="inline-flex items-center gap-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
               >
-                <span className="text-[13px] font-medium text-[var(--ink-primary)]">
-                  {entry.name}
-                </span>
-                <span
-                  className={`rounded-[var(--radius-pill)] px-2 py-0.5 text-[11px] font-semibold tabular-nums ${crowdBadgeClass(
-                    entry.label,
-                  )}`}
-                >
-                  {entry.label} · {entry.score}
-                </span>
+                <span>Live Map</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-            ))}
+            </div>
+
+            <div className="flex gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+              {tickerEntries.map((entry) => (
+                <Link
+                  key={entry.id}
+                  href={`/explore?stationId=${encodeURIComponent(entry.id)}`}
+                  className="flex min-h-[46px] shrink-0 items-center gap-2.5 rounded-[22px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-800/60 px-4 py-2 transition-transform duration-[140ms] active:scale-[0.97]"
+                >
+                  <TrainFront className="h-4 w-4 text-neutral-700 dark:text-neutral-300" />
+                  <span className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+                    {entry.name}
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] tabular-nums ${crowdBadgeClass(
+                      entry.label,
+                    )}`}
+                  >
+                    {entry.label} · {entry.score}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Bento Tiles: 6 Quick Actions (Grid inside Bento) */}
+        <section
+          aria-label="Quick mobility actions"
+          className="col-span-1 md:col-span-2 lg:col-span-3 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-5 shadow-sm backdrop-blur-md"
+        >
+          <div className="mb-3.5 flex items-center justify-between">
+            <h2 className="text-[15px] font-bold tracking-[-0.01em] text-neutral-900 dark:text-neutral-100">
+              Quick Actions
+            </h2>
+            <span className="text-[12px] font-medium text-neutral-400">
+              1-Tap Transit &amp; Care
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            {QUICK_ACTIONS.map((action) => {
+              const Icon = action.icon;
+              return (
+                <Link
+                  key={action.label}
+                  href={action.href}
+                  className="flex flex-col justify-between min-h-[96px] rounded-[24px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/40 p-3.5 transition-all duration-150 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 active:scale-[0.97]"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="p-2 rounded-[16px] bg-neutral-200/60 dark:bg-neutral-700/60 text-neutral-900 dark:text-neutral-100">
+                      <Icon className="h-4 w-4" strokeWidth={2} />
+                    </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 leading-snug">
+                      {action.label}
+                    </h3>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
-      )}
 
-      {/* 6 Quick Actions */}
-      <section aria-label="Quick actions">
-        <h2 className="mb-2.5 text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
-          Quick actions
-        </h2>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {QUICK_ACTIONS.map((action) => {
-            const Icon = action.icon;
-            return (
-              <Link
-                key={action.label}
-                href={action.href}
-                className="liquid-glass flex min-h-[56px] items-center gap-3 rounded-[var(--radius-card)] px-3.5 py-3 transition-[transform,background-color] duration-[140ms] ease-[var(--ease-decel)] hover:bg-[var(--glass-elevated)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)]"
-              >
-                <Icon
-                  className={`h-5 w-5 shrink-0 ${action.accent}`}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <span className="text-[14px] font-semibold leading-tight text-[var(--ink-primary)]">
-                  {action.label}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Near You Now */}
-      <section aria-label="Near you now">
-        <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
-            Near you now
-          </h2>
-          <Link
-            href="/explore"
-            className="inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-[var(--saffron)]"
-          >
-            <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            Explore all
-          </Link>
-        </div>
-
-        {placesLoading ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <GlassSkeleton variant="card" lines={2} label="Loading nearby places" />
-            <GlassSkeleton variant="card" lines={2} label="Loading nearby places" />
+        {/* Bento Tile 4: Near You Now (Col span 3) */}
+        <section
+          aria-label="Transit hubs near current position"
+          className="col-span-1 md:col-span-2 lg:col-span-3 rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-5 shadow-sm backdrop-blur-md"
+        >
+          <div className="mb-3.5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Compass className="h-4 w-4 text-neutral-900 dark:text-neutral-100" strokeWidth={2} />
+              <h2 className="text-[15px] font-bold tracking-[-0.01em] text-neutral-900 dark:text-neutral-100">
+                Near You Now
+              </h2>
+            </div>
+            <Link
+              href="/explore"
+              className="inline-flex items-center gap-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+            >
+              Explore all
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-        ) : placesError ? (
-          <ErrorBanner
-            code={placesError.code}
-            message={placesError.message}
-            requestId={placesError.requestId}
-            title="Could not load nearby places"
-            onRetry={loadNearbyPlaces}
-          />
-        ) : nearbyPlaces.length === 0 ? (
-          <GlassSurface className="p-4">
-            <p className="text-[14px] text-[var(--ink-muted)]">
+
+          {placesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <GlassSkeleton variant="card" lines={2} label="Loading nearby places" />
+              <GlassSkeleton variant="card" lines={2} label="Loading nearby places" />
+            </div>
+          ) : placesError ? (
+            <ErrorBanner
+              code={placesError.code}
+              message={placesError.message}
+              requestId={placesError.requestId}
+              title="Could not load nearby places"
+              onRetry={loadNearbyPlaces}
+            />
+          ) : nearbyPlaces.length === 0 ? (
+            <div className="p-4 rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/40 text-[13px] text-neutral-500">
               No transit hubs or places found within 5 km. Open Explore to browse all of Pune.
-            </p>
-          </GlassSurface>
-        ) : (
-          <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-            {nearbyPlaces.map((place) => (
-              <Link
-                key={place.id}
-                href={`/explore?stationId=${encodeURIComponent(place.id)}`}
-                className="liquid-glass flex min-w-[220px] max-w-[240px] shrink-0 flex-col justify-between gap-3 rounded-[var(--radius-card)] p-4 transition-[transform,background-color] duration-[140ms] ease-[var(--ease-decel)] hover:bg-[var(--glass-elevated)] active:scale-[0.97]"
-              >
-                <div className="space-y-1">
-                  <span className="inline-block rounded-[var(--radius-pill)] bg-[var(--ink-primary)]/8 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                    {place.category}
-                  </span>
-                  <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
-                    {place.name}
-                  </h3>
-                </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {nearbyPlaces.slice(0, 8).map((place) => (
+                <Link
+                  key={place.id}
+                  href={`/explore?stationId=${encodeURIComponent(place.id)}`}
+                  className="flex flex-col justify-between rounded-[24px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-800/40 p-4 transition-all hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 active:scale-[0.98]"
+                >
+                  <div className="space-y-1.5">
+                    <span className="inline-block rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                      {place.category}
+                    </span>
+                    <h3 className="line-clamp-2 text-[14px] font-semibold text-neutral-900 dark:text-neutral-100 leading-snug">
+                      {place.name}
+                    </h3>
+                  </div>
 
-                <div className="flex items-center justify-between text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[var(--saffron)]" strokeWidth={1.75} aria-hidden="true" />
-                    {place.distanceMeters !== undefined
-                      ? place.distanceMeters >= 1000
-                        ? `${(place.distanceMeters / 1000).toFixed(1)} km`
-                        : `${place.distanceMeters} m`
-                      : "Pune"}
-                  </span>
-                  {place.walkingMinutes !== undefined && (
-                    <span>{place.walkingMinutes} min walk</span>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
+                  <div className="mt-3 flex items-center justify-between text-[12px] font-medium text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" strokeWidth={1.75} />
+                      {place.distanceMeters !== undefined
+                        ? place.distanceMeters >= 1000
+                          ? `${(place.distanceMeters / 1000).toFixed(1)} km`
+                          : `${place.distanceMeters} m`
+                        : "Pune"}
+                    </span>
+                    {place.walkingMinutes !== undefined && (
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {place.walkingMinutes} min
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
 
       {/* Profile / Romi ID Drawer */}
       <GlassSheet
@@ -527,44 +602,40 @@ export default function HomePage() {
         snap="half"
       >
         <div className="space-y-4">
-          <GlassSurface className="p-4">
+          <div className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 p-5 shadow-sm">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[12px] font-medium text-[var(--ink-muted)]">
+                <p className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400">
                   Romi ID
                 </p>
-                <p className="text-[18px] font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
+                <p className="text-[20px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100 tabular-nums">
                   {profile?.romiId ?? "Guest Session"}
                 </p>
               </div>
-              <Sparkles
-                className="h-5 w-5 text-[var(--saffron)]"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
+              <Sparkles className="h-5 w-5 text-neutral-900 dark:text-neutral-100" strokeWidth={1.75} />
             </div>
             {profile?.homeStation && (
-              <p className="mt-2 text-[13px] text-[var(--ink-muted)]">
+              <p className="mt-2 text-[13px] text-neutral-600 dark:text-neutral-300">
                 Home station:{" "}
-                <span className="font-semibold text-[var(--ink-primary)]">
+                <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                   {profile.homeStation}
                 </span>
               </p>
             )}
-          </GlassSurface>
+          </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             <Link
               href="/safety"
               onClick={() => setDrawerOpen(false)}
-              className="liquid-glass flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] px-3 py-2.5 text-[14px] font-semibold text-[var(--ink-primary)]"
+              className="flex min-h-[48px] items-center justify-center rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 px-4 py-2.5 text-[14px] font-semibold text-neutral-900 dark:text-neutral-100 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition"
             >
               Safety &amp; Contacts
             </Link>
             <Link
               href="/trips"
               onClick={() => setDrawerOpen(false)}
-              className="liquid-glass flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] px-3 py-2.5 text-[14px] font-semibold text-[var(--ink-primary)]"
+              className="flex min-h-[48px] items-center justify-center rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 px-4 py-2.5 text-[14px] font-semibold text-neutral-900 dark:text-neutral-100 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition"
             >
               Saved Trips
             </Link>

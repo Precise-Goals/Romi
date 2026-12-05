@@ -210,7 +210,7 @@ function ExploreContent() {
       />
 
       {dataError && (
-        <div className="fixed inset-x-4 top-36 z-30 mx-auto max-w-md">
+        <div className="fixed inset-x-4 top-36 z-30 mx-auto max-w-md animate-romi-fade-up">
           <ErrorBanner
             code={dataError.code}
             message={dataError.message}
@@ -247,7 +247,7 @@ export default function ExplorePage() {
     <Suspense
       fallback={
         <div className="flex h-dvh-safe items-center justify-center p-6">
-          <div className="w-full max-w-sm">
+          <div className="w-full max-w-sm rounded-[28px] border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-6 shadow-sm">
             <GlassSkeleton variant="card" lines={3} label="Loading Explore map" />
           </div>
         </div>

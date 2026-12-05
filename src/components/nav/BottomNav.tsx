@@ -25,12 +25,12 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4"
       style={{
-        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)",
+        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
       }}
     >
-      <div className="pointer-events-auto liquid-glass-elevated flex w-full max-w-md items-end justify-between gap-1 rounded-[var(--radius-sheet)] px-2.5 py-1.5">
+      <div className="pointer-events-auto liquid-glass-elevated flex w-full max-w-md items-center justify-between gap-1.5 rounded-[32px] p-2 border border-black/10 dark:border-white/15 shadow-xl backdrop-blur-2xl">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive =
@@ -43,22 +43,26 @@ export function BottomNav() {
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
                 aria-label="Open Saathi voice assistant"
-                className="group relative -mt-5 flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-[var(--radius-pill)] px-2 pb-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="group relative -mt-4 flex min-h-[44px] min-w-[52px] flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-[var(--radius-pill)] border transition-transform duration-[140ms] ease-[var(--ease-decel)] group-active:scale-[0.95] ${
+                  className={`flex h-12 w-12 items-center justify-center rounded-full border transition-transform duration-[140ms] ease-[var(--ease-decel)] group-active:scale-[0.95] ${
                     isActive
-                      ? "border-white/50 bg-[var(--saffron)] text-[#11101C] shadow-[0_10px_28px_-6px_rgba(255,122,0,0.62)]"
-                      : "border-white/35 bg-[var(--indigo)] text-[#F4F4FA] shadow-[0_10px_28px_-6px_rgba(27,20,100,0.52)]"
+                      ? "border-black dark:border-white bg-black text-white dark:bg-white dark:text-black shadow-md ring-2 ring-black/20 dark:ring-white/20"
+                      : "border-neutral-800 bg-neutral-900 text-white dark:border-neutral-200 dark:bg-neutral-100 dark:text-black shadow-sm"
                   }`}
                 >
-                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon
+                    className="h-5 w-5"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </span>
                 <span
-                  className={`text-[11px] font-semibold tracking-tight ${
+                  className={`text-[10px] tracking-tight ${
                     isActive
-                      ? "text-[var(--saffron)]"
-                      : "text-[var(--ink-primary)]"
+                      ? "font-bold text-black dark:text-white"
+                      : "font-medium text-neutral-500"
                   }`}
                 >
                   {tab.label}
@@ -72,24 +76,18 @@ export function BottomNav() {
               key={tab.href}
               href={tab.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-card)] px-1.5 py-1.5 transition-[transform,color,background-color] duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--saffron)] ${
+              className={`flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-1 rounded-[20px] px-2 py-2 transition-[transform,color,background-color] duration-[140ms] ease-[var(--ease-decel)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${
                 isActive
-                  ? "bg-[var(--saffron)]/16 text-[var(--ink-primary)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                  ? "bg-black text-white dark:bg-white dark:text-black shadow-xs font-semibold"
+                  : "text-neutral-500 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 font-medium"
               }`}
             >
               <Icon
-                className={`h-5 w-5 ${
-                  isActive ? "text-[var(--saffron)]" : "text-current"
-                }`}
-                strokeWidth={1.75}
+                className="h-4.5 w-4.5"
+                strokeWidth={isActive ? 2.25 : 1.75}
                 aria-hidden="true"
               />
-              <span
-                className={`text-[11px] leading-none ${
-                  isActive ? "font-semibold text-[var(--ink-primary)]" : "font-medium"
-                }`}
-              >
+              <span className="text-[11px] leading-none tracking-tight">
                 {tab.label}
               </span>
             </Link>

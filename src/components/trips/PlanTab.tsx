@@ -356,13 +356,13 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
         />
       )}
 
-      <GlassSurface variant="surface" className="p-4 space-y-4">
+      <GlassSurface variant="surface" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
+            <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-neutral-900 dark:text-neutral-100">
               Plan Pune Journey
             </h2>
-            <p className="text-[12px] font-medium text-[var(--ink-muted)]">
+            <p className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400">
               Station-first multimodal routing via Pune Metro &amp; walking
             </p>
           </div>
@@ -382,7 +382,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="plan-origin"
-            className="block text-[12px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
+            className="block text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400"
           >
             Origin
           </label>
@@ -396,7 +396,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                 setOrigin(null);
               }}
               placeholder="Search Pune station or landmark..."
-              className="min-h-[44px] flex-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--saffron)]"
+              className="min-h-[44px] flex-1 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3.5 text-[15px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100"
             />
             <GlassButton
               variant="ghost"
@@ -412,7 +412,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
             <ul
               role="listbox"
               aria-label="Origin suggestions"
-              className="mt-1 divide-y divide-[var(--glass-border)] rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] overflow-hidden"
+              className="mt-1 divide-y divide-neutral-200 dark:divide-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden shadow-lg"
             >
               {originResults.map((place) => (
                 <li key={place.id}>
@@ -423,12 +423,12 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                       setOriginQuery(place.name);
                       setOriginResults([]);
                     }}
-                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-[var(--saffron)]/10"
+                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
                   >
-                    <span className="font-medium text-[var(--ink-primary)]">
+                    <span className="font-medium text-neutral-900 dark:text-neutral-100">
                       {place.name}
                     </span>
-                    <span className="text-[12px] font-medium uppercase text-[var(--ink-muted)]">
+                    <span className="text-[12px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
                       {place.category}
                     </span>
                   </button>
@@ -442,7 +442,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="plan-dest"
-            className="block text-[12px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
+            className="block text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400"
           >
             Destination
           </label>
@@ -456,7 +456,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                 setDestination(null);
               }}
               placeholder="Where in Pune are you headed?"
-              className="min-h-[44px] flex-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--saffron)]"
+              className="min-h-[44px] flex-1 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3.5 text-[15px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100"
             />
             <GlassButton
               variant="ghost"
@@ -472,7 +472,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
             <ul
               role="listbox"
               aria-label="Destination suggestions"
-              className="mt-1 divide-y divide-[var(--glass-border)] rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] overflow-hidden"
+              className="mt-1 divide-y divide-neutral-200 dark:divide-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden shadow-lg"
             >
               {destResults.map((place) => (
                 <li key={place.id}>
@@ -483,12 +483,12 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                       setDestQuery(place.name);
                       setDestResults([]);
                     }}
-                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-[var(--saffron)]/10"
+                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
                   >
-                    <span className="font-medium text-[var(--ink-primary)]">
+                    <span className="font-medium text-neutral-900 dark:text-neutral-100">
                       {place.name}
                     </span>
-                    <span className="text-[12px] font-medium uppercase text-[var(--ink-muted)]">
+                    <span className="text-[12px] font-medium uppercase text-neutral-500 dark:text-neutral-400">
                       {place.category}
                     </span>
                   </button>
@@ -502,7 +502,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="plan-stop"
-            className="block text-[12px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
+            className="block text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400"
           >
             Add Stop (Optional)
           </label>
@@ -513,7 +513,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
               value={stopQuery}
               onChange={(e) => setStopQuery(e.target.value)}
               placeholder="Add café, pharmacy, or station stop..."
-              className="min-h-[44px] flex-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--saffron)]"
+              className="min-h-[44px] flex-1 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 px-3.5 text-[15px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100"
             />
             <GlassButton
               variant="ghost"
@@ -526,7 +526,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
             </GlassButton>
           </div>
           {stopResults.length > 0 && (
-            <ul className="mt-1 divide-y divide-[var(--glass-border)] rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] overflow-hidden">
+            <ul className="mt-1 divide-y divide-neutral-200 dark:divide-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden shadow-lg">
               {stopResults.map((place) => (
                 <li key={place.id}>
                   <button
@@ -540,12 +540,12 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                       setStopQuery("");
                       setStopResults([]);
                     }}
-                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-[var(--saffron)]/10"
+                    className="flex w-full min-h-[44px] items-center justify-between px-3.5 py-2 text-left text-[14px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
                   >
-                    <span className="font-medium text-[var(--ink-primary)]">
+                    <span className="font-medium text-neutral-900 dark:text-neutral-100">
                       {place.name}
                     </span>
-                    <span className="text-[12px] text-[var(--ink-muted)]">
+                    <span className="text-[12px] text-neutral-500 dark:text-neutral-400">
                       Add
                     </span>
                   </button>
@@ -559,9 +559,9 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
               {plannedStops.map((stop) => (
                 <span
                   key={stop.id}
-                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-[var(--glass-border)] bg-[var(--glass-elevated)] px-3 py-1 text-[12px] font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 px-3 py-1 text-[12px] font-medium text-neutral-900 dark:text-neutral-100"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-[var(--saffron)]" />
+                  <MapPin className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />
                   {stop.name}
                   <button
                     type="button"
@@ -571,7 +571,7 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                         prev.filter((item) => item.id !== stop.id),
                       )
                     }
-                    className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-[var(--danger)]/15 text-[var(--ink-muted)]"
+                    className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
@@ -588,16 +588,18 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
             role="switch"
             aria-checked={preferMetro}
             onClick={() => setPreferMetro((v) => !v)}
-            className="flex min-h-[44px] items-center gap-2.5 rounded-[var(--radius-control)] px-2 text-[14px] font-medium text-[var(--ink-primary)]"
+            className="flex min-h-[44px] items-center gap-2.5 rounded-2xl px-2 text-[14px] font-medium text-neutral-900 dark:text-neutral-100"
           >
             <span
               className={`inline-flex h-6 w-11 items-center rounded-full p-0.5 transition-colors ${
-                preferMetro ? "bg-[var(--metro-purple)]" : "bg-[var(--ink-muted)]/30"
+                preferMetro ? "bg-black dark:bg-white" : "bg-neutral-200 dark:bg-neutral-700"
               }`}
             >
               <span
-                className={`h-5 w-5 rounded-full bg-white transition-transform ${
-                  preferMetro ? "translate-x-5" : "translate-x-0"
+                className={`h-5 w-5 rounded-full transition-transform ${
+                  preferMetro
+                    ? "translate-x-5 bg-white dark:bg-black"
+                    : "translate-x-0 bg-white dark:bg-neutral-400"
                 }`}
               />
             </span>
@@ -620,11 +622,11 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
       {planning && <GlassSkeleton variant="card" lines={4} label="Planning route" />}
 
       {!planning && !route && !error && (
-        <GlassSurface variant="surface" className="p-5 text-center space-y-1.5">
-          <p className="text-[15px] font-semibold text-[var(--ink-primary)]">
+        <GlassSurface variant="surface" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-6 text-center space-y-1.5">
+          <p className="text-[15px] font-semibold text-neutral-900 dark:text-neutral-100">
             Ready when you are
           </p>
-          <p className="text-[13px] text-[var(--ink-muted)]">
+          <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
             Pick an origin and destination (e.g., Shivajinagar to Vanaz) to see
             Metro interchanges, walking legs, and CO₂ savings.
           </p>
@@ -632,26 +634,26 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
       )}
 
       {route && (
-        <GlassSurface variant="elevated" className="p-4 space-y-4">
+        <GlassSurface variant="elevated" className="rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 {route.strategy === "metro_multimodal"
                   ? "Metro + Walk Itinerary"
                   : "Direct Walk"}
               </p>
-              <h3 className="text-[20px] font-bold text-[var(--ink-primary)] tabular-nums">
+              <h3 className="text-[20px] font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
                 {route.totalMinutes} min · {route.totalDistanceKm.toFixed(2)} km
               </h3>
             </div>
             <div className="flex items-center gap-2">
               {route.estimatedFareInr > 0 && (
-                <span className="rounded-[var(--radius-pill)] bg-[var(--metro-purple)]/15 px-3 py-1 text-[12px] font-semibold text-[var(--metro-purple)] tabular-nums">
+                <span className="rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 px-3 py-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                   ₹{route.estimatedFareInr}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--ok)]/15 px-3 py-1 text-[12px] font-semibold text-[var(--ok)] tabular-nums">
-                <Leaf className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 px-3 py-1 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                <Leaf className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
                 {route.co2SavedGrams} g CO₂ saved
               </span>
             </div>
@@ -661,15 +663,11 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
             {route.legs.map((leg, idx) => (
               <li
                 key={`${leg.mode}-${idx}`}
-                className="flex items-start gap-3 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3"
+                className="flex items-start gap-3 rounded-[20px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-3.5"
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] ${
-                    leg.mode === "metro"
-                      ? "bg-[var(--metro-purple)]/18 text-[var(--metro-purple)]"
-                      : "bg-[var(--saffron)]/18 text-[var(--saffron)]"
-                  }`}
+                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100"
                 >
                   {leg.mode === "metro" ? (
                     <TrainFront className="h-4 w-4" strokeWidth={1.75} />
@@ -679,15 +677,15 @@ export function PlanTab({ onTripStarted }: PlanTabProps) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[14px] font-semibold text-[var(--ink-primary)] truncate">
+                    <p className="text-[14px] font-semibold text-neutral-900 dark:text-neutral-100 truncate">
                       {leg.from.name} → {leg.to.name}
                     </p>
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--ink-muted)] tabular-nums shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-neutral-500 dark:text-neutral-400 tabular-nums shrink-0">
                       <Clock className="h-3.5 w-3.5" />
                       {leg.durationMinutes} min
                     </span>
                   </div>
-                  <p className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                  <p className="text-[12px] text-neutral-500 dark:text-neutral-400 tabular-nums">
                     {leg.mode === "metro"
                       ? `${leg.lineName ?? "Pune Metro"} · ${leg.stationIds?.length ?? 0} stops`
                       : `Walk ${(leg.distanceMeters / 1000).toFixed(2)} km`}

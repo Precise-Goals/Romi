@@ -3,7 +3,7 @@
   "profile": "web-app",
   "derived_from": {
     "raw_md_sha": "f31ee20889e38d361f1c36a96e367895ea8b8682e7f1edf317d85dba742f441a",
-    "harness_md_sha": "35aff27750658b667783445c7756c23ff3e630e17dbdcee0c915329bf02b999e"
+    "harness_md_sha": "8391a85acb357e7d9a395ff9ae726e8a3d061d64a56ea4586c2b0fb861632b20"
   },
   "mode": "EXECUTE",
   "sprint": 0,
@@ -45,7 +45,7 @@
   "last_commit": "c3b4649",
   "last_gate": {
     "name": "G0",
-    "status": "pending",
+    "status": "pass",
     "at": "2026-12-05T04:55:00Z",
     "log": "harness/logs/session.log.md"
   },
